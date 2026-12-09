@@ -8,7 +8,7 @@
   const filmes = {};
 
   function criarFilme(cine) {
-    const cfg = (S.mundos || {})[cine.dataset.cine];
+    const cfg = (S.mundos || {})[cine.dataset.cine] || (S.filmes || {})[cine.dataset.cine];
     const canvas = cine.querySelector(".cine-canvas");
     if (!cfg || !canvas) return null;
     const ctx = canvas.getContext("2d");
@@ -57,7 +57,8 @@
       const w = img.naturalWidth * escala, h = img.naturalHeight * escala;
       // No celular o recorte acompanha o assunto: começa no centro do corredor e termina na pessoa.
       const p = j / (total - 1);
-      const foco = 0.5 + ((cfg.foco ?? 0.5) - 0.5) * Math.min(1, Math.max(0, (p - 0.45) / 0.45));
+      const f0 = cfg.focoInicio ?? 0.5;
+      const foco = f0 + ((cfg.foco ?? 0.5) - f0) * Math.min(1, Math.max(0, (p - 0.45) / 0.45));
       const x = Math.min(0, Math.max(cw - w, cw / 2 - w * foco));
       ctx.drawImage(img, x, (ch - h) / 2, w, h);
       desenhado = j;
@@ -116,8 +117,21 @@
     };
   }
 
-  document.querySelectorAll(".cine[data-cine]").forEach((c) => { filmes[c.dataset.cine] = criarFilme(c); });
-  addEventListener("resize", () => Object.values(filmes).forEach((f) => f && f.ajustar()));
+  document.querySelectorAll(".cine[data-cine]:not([data-interno])").forEach((c) => { filmes[c.dataset.cine] = criarFilme(c); });
+  // Travessias internas (rack, arena, corredor): ligam perto da tela e desligam longe dela.
+  const internos = [];
+  const ioFilmes = "IntersectionObserver" in window && new IntersectionObserver((es) => es.forEach((e) => {
+    const f = e.target._filme;
+    if (f) e.isIntersecting ? f.ligar() : f.desligar();
+  }), { rootMargin: "100% 0px" });
+  document.querySelectorAll(".cine[data-interno]").forEach((c) => {
+    const f = criarFilme(c);
+    if (!f) return;
+    c._filme = f;
+    internos.push(f);
+    ioFilmes ? ioFilmes.observe(c) : f.ligar();
+  });
+  addEventListener("resize", () => [...Object.values(filmes), ...internos].forEach((f) => f && f.ajustar()));
 
   /* ── Troca de mundo (clique; não por rolagem) ───────────────────────────── */
   const botoesMundo = [...document.querySelectorAll("[data-ir-mundo]")];
