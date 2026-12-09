@@ -4,11 +4,30 @@
         {
             "src": "portfolio/**",
             "use": "@vercel/static"
+        },
+        {
+            "src": "portfolio-cinema/**",
+            "use": "@vercel/static"
         }
     ],
     "routes": [
         {
             "handle": "filesystem"
+        },
+        {
+            "src": "/cinema",
+            "status": 308,
+            "headers": {
+                "Location": "/cinema/"
+            }
+        },
+        {
+            "src": "/cinema/",
+            "dest": "/portfolio-cinema/index.html"
+        },
+        {
+            "src": "/cinema/(.*)",
+            "dest": "/portfolio-cinema/$1"
         },
         {
             "src": "/assets/(.*)",
