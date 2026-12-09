@@ -1,0 +1,229 @@
+(() => {
+  const S = window.SITE || {};
+  const raiz = document.documentElement;
+  const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const celular = matchMedia("(max-width: 760px)").matches;
+
+  /* ── Rolagem que toca o filme de cada mundo ─────────────────────────────── */
+  const filmes = {};
+
+  function criarFilme(cine) {
+    const cfg = (S.mundos || {})[cine.dataset.cine];
+    const canvas = cine.querySelector(".cine-canvas");
+    if (!cfg || !canvas) return null;
+    const ctx = canvas.getContext("2d");
+    const total = cfg.frames.total;
+    const padrao = celular ? cfg.frames.mobile : cfg.frames.desktop;
+    const src = (i) => padrao.replace("{n}", String(i + 1).padStart(4, "0"));
+    const quadros = new Array(total);
+    const momentos = [...cine.querySelectorAll(".momento")];
+    let atual = 0, desenhado = -1, ligado = false, fila = null;
+
+    const carregar = (i) => {
+      if (quadros[i]) return quadros[i];
+      const img = new Image();
+      img.decoding = "async";
+      img.src = src(i);
+      img.onload = () => { if (Math.round(atual) === i || desenhado === -1) desenhar(i, true); };
+      return (quadros[i] = img);
+    };
+
+    // Carrega em passadas (1 a cada 8, depois 1 a cada 4…) para cobrir o filme inteiro cedo
+    const carregarTudo = () => {
+      if (fila) return;
+      fila = [];
+      for (const passo of [8, 4, 2, 1]) for (let i = 0; i < total; i += passo) if (!fila.includes(i)) fila.push(i);
+      let k = 0;
+      const lote = () => { for (let n = 0; n < 6 && k < fila.length; n++) carregar(fila[k++]); if (k < fila.length) setTimeout(lote, 40); };
+      lote();
+    };
+
+    const pronto = (i) => quadros[i] && quadros[i].complete && quadros[i].naturalWidth;
+    const maisProximo = (i) => {
+      for (let d = 0; d < total; d++) {
+        if (pronto(i - d)) return i - d;
+        if (pronto(i + d)) return i + d;
+      }
+      return -1;
+    };
+
+    function desenhar(i, forcar) {
+      const j = maisProximo(i);
+      if (j < 0 || (j === desenhado && !forcar)) return;
+      const img = quadros[j];
+      const cw = canvas.width, ch = canvas.height;
+      if (!cw || !ch) return;
+      const escala = Math.max(cw / img.naturalWidth, ch / img.naturalHeight); // "cover"
+      const w = img.naturalWidth * escala, h = img.naturalHeight * escala;
+      // No celular o recorte acompanha o assunto: começa no centro do corredor e termina na pessoa.
+      const p = j / (total - 1);
+      const foco = 0.5 + ((cfg.foco ?? 0.5) - 0.5) * Math.min(1, Math.max(0, (p - 0.45) / 0.45));
+      const x = Math.min(0, Math.max(cw - w, cw / 2 - w * foco));
+      ctx.drawImage(img, x, (ch - h) / 2, w, h);
+      desenhado = j;
+    }
+
+    const ajustar = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(canvas.clientWidth * dpr);
+      canvas.height = Math.round(canvas.clientHeight * dpr);
+      desenhado = -1;
+      desenhar(Math.round(atual), true);
+    };
+
+    const progresso = () => {
+      const r = cine.getBoundingClientRect();
+      const curso = cine.offsetHeight - innerHeight;
+      return Math.min(1, Math.max(0, -r.top / (curso || 1)));
+    };
+
+    const atualizarMomentos = (p) => {
+      for (const m of momentos) {
+        const de = parseFloat(m.dataset.de || 0), ate = parseFloat(m.dataset.ate || 1);
+        m.classList.toggle("ativo", p >= de && (p < ate || (ate >= 1 && p >= 1)));
+      }
+      cine.classList.toggle("andou", p > 0.02);
+    };
+
+    const quadro = () => {
+      if (!ligado) return;
+      const alvo = progresso() * (total - 1);
+      atual += (alvo - atual) * 0.18; // suaviza: sensação de filme, não de slide
+      if (Math.abs(alvo - atual) < 0.05) atual = alvo;
+      desenhar(Math.round(atual));
+      atualizarMomentos(atual / (total - 1));
+      requestAnimationFrame(quadro);
+    };
+
+    return {
+      ligar() {
+        if (ligado) return;
+        ligado = true;
+        carregar(0);
+        if (reduzir) {
+          carregar(total - 1);
+          atual = 0;
+          ajustar();
+          atualizarMomentos(0);
+          return;
+        }
+        carregarTudo();
+        ajustar();
+        requestAnimationFrame(quadro);
+      },
+      desligar() { ligado = false; },
+      ajustar,
+    };
+  }
+
+  document.querySelectorAll(".cine[data-cine]").forEach((c) => { filmes[c.dataset.cine] = criarFilme(c); });
+  addEventListener("resize", () => Object.values(filmes).forEach((f) => f && f.ajustar()));
+
+  /* ── Troca de mundo (clique; não por rolagem) ───────────────────────────── */
+  const botoesMundo = [...document.querySelectorAll("[data-ir-mundo]")];
+  function definirMundo(m, { rolar = false, historico = true } = {}) {
+    if (!filmes[m]) m = "ti";
+    const mudou = raiz.dataset.mundo !== m;
+    raiz.dataset.mundo = m;
+    document.querySelector('meta[name="theme-color"]').content = m === "judo" ? "#0e0b0a" : "#070b16";
+    botoesMundo.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.irMundo === m)));
+    Object.entries(filmes).forEach(([k, f]) => f && (k === m ? f.ligar() : f.desligar()));
+    if (historico && mudou) history.replaceState(null, "", m === "judo" ? "#judo" : "#tecnologia");
+    if (rolar && !reduzir) {
+      // A porta escolhida começa a abrir: avança um trecho do filme para mostrar a travessia.
+      const cine = document.querySelector(`.cine[data-cine="${m}"]`);
+      const curso = cine.offsetHeight - innerHeight;
+      scrollTo({ top: Math.max(scrollY, cine.offsetTop + curso * 0.3), behavior: "smooth" });
+    }
+  }
+  botoesMundo.forEach((b) => b.addEventListener("click", () => {
+    const m = b.dataset.irMundo;
+    const vindoDeOutro = raiz.dataset.mundo !== m;
+    if (vindoDeOutro && !b.hasAttribute("data-rolar")) scrollTo({ top: 0 });
+    definirMundo(m, { rolar: b.hasAttribute("data-rolar") });
+  }));
+  definirMundo(/^#judo/.test(location.hash) ? "judo" : "ti", { historico: false });
+  // Âncoras de um mundo levam a ele (ex.: #historia abre o judô)
+  addEventListener("hashchange", () => {
+    if (/^#(judo|tecnologia)$/.test(location.hash)) return definirMundo(location.hash === "#judo" ? "judo" : "ti", { historico: false });
+    const alvo = document.querySelector(location.hash);
+    const dono = alvo && alvo.closest("[data-so]");
+    if (dono && dono.dataset.so !== raiz.dataset.mundo) { definirMundo(dono.dataset.so, { historico: false }); alvo.scrollIntoView(); }
+  });
+
+  /* ── Parallax leve nas artes ──────────────────────────────────────────── */
+  const artes = reduzir ? [] : [...document.querySelectorAll(".arte")];
+  if (artes.length) {
+    const mover = () => {
+      for (const a of artes) {
+        const r = a.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight || !r.height) continue;
+        const c = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+        a.style.transform = `translate3d(0, ${(c * -60).toFixed(1)}px, 0) scale(1.08)`;
+      }
+    };
+    addEventListener("scroll", () => requestAnimationFrame(mover), { passive: true });
+    mover();
+  }
+
+  /* ── Topo, botão flutuante, revelar e ano ─────────────────────────────── */
+  const topo = document.querySelector(".topo");
+  const whats = document.querySelector(".whats");
+  let formNaTela = false; // o botão flutuante se recolhe para não cobrir o botão do formulário
+  const aoRolar = () => {
+    topo && topo.classList.toggle("rolou", scrollY > 40);
+    whats && whats.classList.toggle("visivel", scrollY > innerHeight * 0.6 && !formNaTela);
+  };
+  const formEl = document.querySelector(".form");
+  if (formEl) new IntersectionObserver(([e]) => { formNaTela = e.isIntersecting; aoRolar(); }).observe(formEl);
+  addEventListener("scroll", aoRolar, { passive: true });
+  aoRolar();
+
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("visto"); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll(".revelar").forEach((el) => io.observe(el));
+  document.querySelectorAll("[data-ano]").forEach((el) => (el.textContent = new Date().getFullYear()));
+
+  if (whats && S.whatsapp) {
+    const num = String(S.whatsapp.numero || "").replace(/\D/g, "");
+    whats.href = `https://wa.me/${num}?text=${encodeURIComponent(S.whatsapp.mensagem || "")}`;
+  }
+
+  /* ── História: uma cena por vez (setas e teclado) ─────────────────────── */
+  const historia = document.querySelector(".historia");
+  if (historia) {
+    const cenas = [...historia.querySelectorAll("[data-cena]")];
+    const contador = historia.querySelector("[data-cena-contador]");
+    let k = 0;
+    const ir = (n) => {
+      k = (n + cenas.length) % cenas.length;
+      cenas.forEach((c, i) => (c.hidden = i !== k));
+      contador.textContent = `${k + 1} / ${cenas.length}`;
+    };
+    historia.querySelectorAll("[data-cena-passo]").forEach((b) => b.addEventListener("click", () => ir(k + Number(b.dataset.cenaPasso))));
+    historia.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") ir(k + 1);
+      if (e.key === "ArrowLeft") ir(k - 1);
+    });
+  }
+
+  /* ── Formulário → abre a conversa no WhatsApp (nada é armazenado) ─────── */
+  const form = document.querySelector(".form");
+  if (form && S.whatsapp) {
+    form.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      let valido = true;
+      form.querySelectorAll("[required]").forEach((c) => {
+        const ok = c.value.trim().length > 1;
+        c.closest(".campo").classList.toggle("erro", !ok);
+        if (!ok) valido = false;
+      });
+      if (!valido) return;
+      const d = Object.fromEntries(new FormData(form));
+      const texto = `Olá, Vinícius! Sou ${d.nome.trim()}.\nAssunto: ${d.assunto}\n\n${d.mensagem.trim()}`;
+      const num = String(S.whatsapp.numero).replace(/\D/g, "");
+      window.open(`https://wa.me/${num}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+    });
+  }
+})();

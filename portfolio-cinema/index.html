@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vinícius Oliveira · Tecnologia e Judô</title>
+  <meta name="description" content="Desenvolvimento web, automação e redes FTTH/GPON. Judô como árbitro, atleta e faixa preta 2º Dan. Dois mundos, a mesma dedicação.">
+  <meta property="og:title" content="Vinícius Oliveira · Tecnologia e Judô">
+  <meta property="og:description" content="Desenvolvimento web, automação e redes. Judô como árbitro e atleta. Dois mundos, a mesma dedicação.">
+  <meta property="og:image" content="assets/img/corredor-og.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#070b16">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/frames/ti/desktop/f_0001.webp">
+  <link rel="stylesheet" href="estilo.css">
+  <script>document.documentElement.dataset.mundo = /^#judo/.test(location.hash) ? "judo" : "ti";</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <a href="#inicio" class="marca" aria-label="Vinícius Oliveira, início">
+    <span class="marca-texto">Vinícius Oliveira</span>
+  </a>
+  <div class="troca" role="group" aria-label="Escolher mundo">
+    <button type="button" data-ir-mundo="ti">Tecnologia</button>
+    <button type="button" data-ir-mundo="judo">Judô</button>
+  </div>
+  <nav class="menu" aria-label="Seções">
+    <a data-so="ti" href="#about">Sobre</a>
+    <a data-so="ti" href="#redes">Redes</a>
+    <a data-so="ti" href="#projects">Projetos</a>
+    <a data-so="judo" href="#historia">História</a>
+    <a data-so="judo" href="#senseis">Senseis</a>
+    <a data-so="judo" href="#trajetoria">Trajetória</a>
+    <a href="curriculo.html">Currículo</a>
+    <a href="#contact" class="menu-cta">Contato</a>
+  </nav>
+</header>
+
+<main id="conteudo">
+
+  <!-- ═══ ABERTURA · TECNOLOGIA: corredor → porta de aço → sala de servidores ═══ -->
+  <section id="inicio" class="cine" data-cine="ti" data-so="ti" style="--altura: 440vh">
+    <div class="cine-palco">
+      <canvas class="cine-canvas" aria-hidden="true"></canvas>
+      <div class="cine-vinheta"></div>
+
+      <div class="momento momento--centro" data-de="0" data-ate="0.2">
+        <div class="painel painel--vidro">
+          <span class="rotulo">Vinícius Oliveira</span>
+          <h1 class="titulo-abertura">Dois mundos. A mesma dedicação.</h1>
+          <p class="apoio">Tecnologia de um lado, judô do outro. Escolha uma porta.</p>
+          <div class="portas">
+            <button type="button" class="botao botao--porta" data-ir-mundo="ti" data-rolar>← Tecnologia</button>
+            <button type="button" class="botao botao--porta botao--fantasma" data-ir-mundo="judo" data-rolar>Judô →</button>
+          </div>
+        </div>
+      </div>
+      <div class="momento momento--direita" data-de="0.34" data-ate="0.62">
+        <div class="painel painel--vidro">
+          <p class="destaque">Desenvolvedor web e analista de NOC/CGR.</p>
+          <p class="apoio">Construo sistemas web e automações e opero redes FTTH/GPON na linha de frente de um provedor de internet.</p>
+        </div>
+      </div>
+      <div class="momento momento--direita" data-de="0.78" data-ate="1">
+        <div class="painel painel--vidro">
+          <p class="destaque">Desenvolvimento web.<br>Automação na prática.</p>
+          <p class="apoio">Desenvolvo sites, sistemas web e automações. Conecto APIs, organizo processos e cuido da infraestrutura que mantém tudo funcionando.</p>
+          <a href="#projects" class="botao">Ver projetos</a>
+        </div>
+      </div>
+
+      <div class="cine-dica" aria-hidden="true"><span></span>role</div>
+    </div>
+  </section>
+
+  <!-- ═══ ABERTURA · JUDÔ: corredor → shoji → dojô ═══ -->
+  <section id="judo" class="cine" data-cine="judo" data-so="judo" style="--altura: 440vh">
+    <div class="cine-palco">
+      <canvas class="cine-canvas" aria-hidden="true"></canvas>
+      <div class="cine-vinheta"></div>
+
+      <div class="momento momento--centro" data-de="0" data-ate="0.2">
+        <div class="painel painel--vidro">
+          <span class="rotulo">Vinícius Oliveira</span>
+          <p class="titulo-abertura h1">Dois mundos. A mesma dedicação.</p>
+          <p class="apoio">Tecnologia de um lado, judô do outro. Escolha uma porta.</p>
+          <div class="portas">
+            <button type="button" class="botao botao--porta botao--fantasma" data-ir-mundo="ti" data-rolar>← Tecnologia</button>
+            <button type="button" class="botao botao--porta" data-ir-mundo="judo" data-rolar>Judô →</button>
+          </div>
+        </div>
+      </div>
+      <div class="momento" data-de="0.34" data-ate="0.62">
+        <div class="painel painel--vidro">
+          <p class="destaque">Faixa preta, 2º Dan.</p>
+          <p class="apoio">Hoje treino na Equipe de Judô da Prefeitura de Piraí e atuo como árbitro e atleta.</p>
+        </div>
+      </div>
+      <div class="momento" data-de="0.78" data-ate="1">
+        <div class="painel painel--vidro">
+          <p class="destaque">Ensinar judô.<br>Formar pessoas.</p>
+          <p class="apoio">Para mim, ensinar judô é priorizar a formação humana antes de qualquer resultado. Respeito, escuta e cuidado com cada aluno orientam minha forma de ensinar.</p>
+          <a href="#historia" class="botao">Conhecer minha história</a>
+        </div>
+      </div>
+
+      <div class="cine-dica" aria-hidden="true"><span></span>role</div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ TECNOLOGIA ═══════════════════════════ -->
+
+  <section id="about" class="secao" data-so="ti">
+    <img class="arte arte--direita" src="assets/img/fibra.webp" alt="" loading="lazy">
+    <div class="secao-grade">
+      <div class="painel revelar">
+        <span class="rotulo">01</span>
+        <h2>Tecnologia que encontra o mundo real.</h2>
+        <p>Atuo entre desenvolvimento web, redes de computadores e infraestrutura de telecomunicações, uma combinação que se traduz em software pensado para operar em condições reais.</p>
+        <p>No dia a dia, transito entre construir sistemas web e operar, monitorar e automatizar redes FTTH/GPON na linha de frente de um NOC/CGR. Essa dupla vivência muda a forma como penso software: considero disponibilidade, integração entre sistemas e o que realmente acontece quando algo falha em produção.</p>
+        <p>Meu diferencial é fazer diagnóstico e troubleshooting antes de sair escrevendo código. Entendo o problema de operação para então automatizar e integrar sistemas, reduzindo etapas manuais e aproximando as ferramentas da rotina de quem as usa.</p>
+        <ul class="pilares">
+          <li>Pensamento sistêmico: da infraestrutura ao software</li>
+          <li>Diagnóstico do problema antes da ferramenta</li>
+          <li>Automação de processos operacionais</li>
+          <li>Integração entre sistemas, dados e infraestrutura</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="desenvolvimento" class="secao secao--larga" data-so="ti">
+    <img class="arte arte--fundo" src="assets/img/ti-chegada.webp" alt="" loading="lazy">
+    <div class="painel painel--cabecalho revelar">
+      <span class="rotulo">02</span>
+      <h2>Do site ao processo automatizado.</h2>
+      <p>Desenvolvo interfaces e sistemas para quem precisa apresentar um negócio, organizar uma operação ou tirar uma tarefa repetitiva da rotina.</p>
+    </div>
+    <div class="cartoes cartoes--2">
+      <article class="painel cartao revelar">
+        <h3>Sites e sistemas web</h3>
+        <p>Portfólios, sites institucionais e aplicações com cadastros, painéis e fluxos de trabalho. Penso na navegação, no uso pelo celular e na ligação da interface com os dados. Nos meus projetos, isso aparece nos sistemas de judô e arbitragem e no CICLO, que reúne cobranças recorrentes e acompanhamento de pagamentos.</p>
+      </article>
+      <article class="painel cartao revelar">
+        <h3>Automações e integrações</h3>
+        <p>Uso Python, APIs REST e webhooks para conectar ferramentas e executar processos: correlacionar eventos, corrigir cadastros e enviar notificações operacionais. Travapon, BackOffice e monitoramento FTTH mostram essa atuação, da identificação do problema à integração com a rotina da equipe.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="redes" class="secao" data-so="ti">
+    <img class="arte arte--esquerda" src="assets/img/fibra.webp" alt="" loading="lazy">
+    <div class="secao-grade secao-grade--direita">
+      <div class="painel revelar">
+        <span class="rotulo">03</span>
+        <h2>Redes &amp; Infraestrutura</h2>
+        <p>Atuo na operação de um NOC/CGR de provedor de internet: monitoramento, troubleshooting e automação de infraestrutura FTTH/GPON. Uso desenvolvimento de software para tornar essa rotina mais rápida, confiável e menos dependente de tarefas manuais.</p>
+        <div class="stack">
+          <div><h3>Redes &amp; Telecom</h3><ul class="chips"><li>Redes TCP/IP</li><li>FTTH / GPON</li><li>Huawei OLT</li><li>Huawei Switches</li><li>MikroTik</li><li>VLAN</li><li>RADIUS</li></ul></div>
+          <div><h3>Monitoramento &amp; Operação</h3><ul class="chips"><li>Zabbix</li><li>Grafana</li><li>Hubsoft</li><li>NOC / CGR</li><li>Análise de incidentes</li><li>Troubleshooting</li></ul></div>
+          <div><h3>Automação</h3><ul class="chips"><li>Python</li><li>Correlação de eventos de rede</li><li>Integração entre sistemas</li><li>APIs REST</li><li>Webhooks / Discord</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="secao secao--larga" data-so="ti">
+    <img class="arte arte--fundo arte--suave" src="assets/img/fibra.webp" alt="" loading="lazy">
+    <div class="painel painel--cabecalho revelar">
+      <span class="rotulo">04</span>
+      <h2>Projetos</h2>
+      <p>Cada um nasceu de um problema real: da rotina de um NOC ao dia a dia de quem usa a ferramenta.</p>
+    </div>
+
+    <h3 class="grupo">Operação &amp; Automação</h3>
+    <div class="cartoes cartoes--projetos">
+      <article class="painel cartao projeto revelar">
+        <img src="assets/projects/travapon.jpg" alt="Painel do Travapon mostrando quedas por ONU em tempo real" loading="lazy">
+        <h3>Travapon</h3>
+        <p>Automação operacional de NOC/CGR que integra dados de rede ao Hubsoft: correlaciona eventos, abre a ordem de serviço e notifica a equipe.</p>
+        <ul class="chips"><li>Python</li><li>APIs REST</li><li>Hubsoft</li><li>Discord / Webhooks</li></ul>
+        <a class="link" href="cases/travapon.html">Ver case</a>
+      </article>
+      <article class="painel cartao projeto revelar">
+        <img src="assets/projects/backoffice.jpg" alt="Infográfico do BackOffice: correção de ID com 1 clique no sistema" loading="lazy">
+        <h3>BackOffice · Correção automatizada</h3>
+        <p>Uma correção de cadastro que exigia requisições manuais no Postman virou um botão dentro do sistema que a equipe já usa.</p>
+        <ul class="chips"><li>API REST</li><li>Backend</li><li>CRUD</li><li>Integração de sistemas</li></ul>
+        <a class="link" href="cases/backoffice.html">Ver case</a>
+      </article>
+      <article class="painel cartao projeto revelar">
+        <img src="assets/projects/monitoramento-ftth.jpg" alt="Painel de monitoramento FTTH/GPON correlacionando ONU offline, RADIUS e cliente" loading="lazy">
+        <h3>Monitoramento FTTH / ONU</h3>
+        <p>Identifica desconexões na OLT e correlaciona com RADIUS e sistemas da operação, reunindo o contexto da análise num só lugar.</p>
+        <ul class="chips"><li>Python</li><li>Huawei OLT</li><li>RADIUS</li><li>Processamento de eventos</li></ul>
+        <a class="link" href="cases/monitoramento-ftth.html">Ver case</a>
+      </article>
+    </div>
+
+    <h3 class="grupo">Produtos</h3>
+    <div class="cartoes cartoes--projetos">
+      <article class="painel cartao projeto revelar">
+        <img src="assets/projects/ciclo.jpg" alt="Tela do CICLO, cobranças pelo WhatsApp" loading="lazy">
+        <h3>CICLO · Cobranças pelo WhatsApp</h3>
+        <p>Assistente para cadastrar clientes, gerar cobranças Pix recorrentes e acompanhar pagamentos pelo WhatsApp. Integra a conta Woovi do negócio para receber e confirmar a baixa.</p>
+        <ul class="chips"><li>WhatsApp</li><li>Pix</li><li>Woovi</li></ul>
+        <a class="link" href="http://ciclo.ia.br/" target="_blank" rel="noreferrer">Conhecer o CICLO</a>
+      </article>
+      <article class="painel cartao projeto revelar">
+        <img src="assets/projects/shiai-system.jpg" alt="Tela do Shiai Sistem" loading="lazy">
+        <h3>Shiai Sistem</h3>
+        <p>Plataforma para organização e gestão de competições esportivas, centralizando inscrições, dados de atletas e operação de eventos.</p>
+        <ul class="chips"><li>Django</li><li>Python</li><li>PostgreSQL</li></ul>
+        <a class="link" href="https://www.shiaisitem.com.br/" target="_blank" rel="noreferrer">Ver projeto</a>
+      </article>
+      <article class="painel cartao projeto revelar">
+        <img src="assets/projects/keiko-fukuda.jpg" alt="Página inicial do site da Escola de Judô Keiko Fukuda" loading="lazy">
+        <h3>Escola de Judô Keiko Fukuda</h3>
+        <p>Plataforma web para presença digital e organização de informações da escola.</p>
+        <ul class="chips"><li>Django</li><li>Python</li><li>Frontend</li></ul>
+        <a class="link" href="https://judokeikofukuda.com.br/" target="_blank" rel="noreferrer">Ver projeto</a>
+      </article>
+    </div>
+
+    <h3 class="grupo">Outros projetos</h3>
+    <ul class="outros revelar">
+      <li><a href="https://referee-fjerj-045f4381b000.herokuapp.com/" target="_blank" rel="noreferrer">SISARB · plataforma de arbitragem</a><span>React</span></li>
+      <li><a href="https://academia-63.vercel.app/" target="_blank" rel="noreferrer">Academia 63</a><span>JavaScript</span></li>
+      <li><a href="https://portfolio-rvieira.vercel.app/" target="_blank" rel="noreferrer">Portfolio RVieira</a><span>JavaScript</span></li>
+      <li><a href="https://augustusteam.netlify.app/academy-system/landing/index.html" target="_blank" rel="noreferrer">Augustus</a><span>JavaScript</span></li>
+    </ul>
+  </section>
+
+  <!-- ═══════════════════════════ JUDÔ ═══════════════════════════ -->
+
+  <section id="historia" class="secao" data-so="judo">
+    <img class="arte arte--direita" src="assets/img/dojo.webp" alt="" loading="lazy">
+    <div class="secao-grade">
+      <div class="painel revelar">
+        <span class="rotulo">01</span>
+        <h2>Uma história que passa pelo judô.</h2>
+        <div class="historia" aria-roledescription="carrossel" aria-label="História pessoal">
+          <article class="cena" data-cena><h3>Onde tudo era instável</h3><p>Nem todo caminho começa em terreno firme.<br>Cresci entre casas, parentes e ausências.<br>Aprendi cedo a me adaptar,<br>mas ainda não sabia onde pertencer.</p></article>
+          <article class="cena" data-cena hidden><h3>O primeiro contato com o caminho</h3><p>Aos 8 anos, o judô entrou na minha vida.<br>Não como um sonho,<br>mas como uma possibilidade.</p></article>
+          <article class="cena" data-cena hidden><h3>Ordem em meio ao caos</h3><p>Sempre fui pacífico.<br>O judô me ensinou ordem, limite<br>e respeito quando tudo parecia disperso.</p></article>
+          <article class="cena" data-cena hidden><h3>Quando o caminho foi interrompido</h3><p>Aos 12 anos, fui afastado do judô.<br>Um erro.<br>Justamente o que me mantinha alinhado<br>foi retirado de mim.</p></article>
+          <article class="cena" data-cena hidden><h3>O retorno não foi por acaso</h3><p>Aos 15 anos, retornei.<br>Outra cidade. Outro sensei.<br>Competição, pertencimento<br>e acolhimento.</p></article>
+          <article class="cena" data-cena hidden><h3>A primeira grande prova</h3><p>A faixa marrom veio acompanhada<br>da primeira grande lesão.<br>Medo, dor<br>e a decisão de continuar.</p></article>
+          <article class="cena" data-cena hidden><h3>Novos ciclos exigem novas posturas</h3><p>A vida trouxe mudanças.<br>Outro lugar. Outro dojô.<br>Um novo pilar no caminho.</p></article>
+          <article class="cena" data-cena hidden><h3>Quando ensinar se tornou inevitável</h3><p>Ensinar passou a ser a forma<br>de devolver tudo o que recebi.<br>O judô deixou de ser prática.<br>Tornou-se propósito.</p></article>
+          <article class="cena" data-cena hidden><h3>O que permanece</h3><p>Hoje, sigo como árbitro e atleta.<br>Treino na Equipe de Judô da Prefeitura de Piraí.<br>O que aprendi ensinando permanece comigo.</p></article>
+          <div class="controles">
+            <button type="button" data-cena-passo="-1" aria-label="Cena anterior">←</button>
+            <span data-cena-contador aria-live="polite">1 / 9</span>
+            <button type="button" data-cena-passo="1" aria-label="Próxima cena">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="senseis" class="secao secao--larga" data-so="judo">
+    <img class="arte arte--fundo" src="assets/img/dojo.webp" alt="" loading="lazy">
+    <div class="painel painel--cabecalho revelar">
+      <span class="rotulo">02</span>
+      <h2>Quem me ensinou a ensinar.</h2>
+      <p>Referências que formaram meu caráter e inspiram meu caminho no judô. Essa seção não é ranking nem exibição: é reconhecimento público de legado. Quem forma um sensei também faz parte do que ele se torna.</p>
+    </div>
+    <div class="creditos">
+      <div class="painel revelar">
+        <h3 class="creditos-titulo">Senseis da minha caminhada</h3>
+        <p>Estes senseis não apenas ensinaram judô. Eles estiveram presentes quando a vida exigiu mais do que técnica. Minha gratidão é eterna.</p>
+        <dl>
+          <dt><a href="https://www.instagram.com/sensei.claudioleonardo/" target="_blank" rel="noreferrer">Sensei Cláudio Leonardo</a></dt>
+          <dd>Gratidão por ter acreditado, acolhido e ensinado quando eu mais precisei. Parte do que sou no tatame vem do que aprendi com você.</dd>
+          <dt><a href="https://www.instagram.com/judoclubesolera/" target="_blank" rel="noreferrer">Sensei José Roberto Solera</a></dt>
+          <dd>Obrigado por confiar, orientar e abrir caminhos. Ensinar se tornou propósito a partir do que aprendi ao seu lado.</dd>
+        </dl>
+      </div>
+      <div class="painel revelar">
+        <h3 class="creditos-titulo">Senseis que me inspiram</h3>
+        <p>Além daqueles que caminharam comigo, há senseis que me inspiram pela postura, pelo ensino e pela forma como representam o judô.</p>
+        <dl>
+          <dt><a href="https://www.instagram.com/deridesdecastro/" target="_blank" rel="noreferrer">Sensei Derides de Castro</a></dt>
+          <dt><a href="https://www.instagram.com/heliodeooliveiraazho/" target="_blank" rel="noreferrer">Sensei Hélio de Oliveira</a></dt>
+          <dt><a href="https://www.instagram.com/alexandrexrcunha/" target="_blank" rel="noreferrer">Sensei Alexandre Xavier</a></dt>
+          <dd>Inspiração pela postura, pelo respeito ao judô e pelo compromisso com a formação humana.</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="painel painel--cabecalho legado revelar">
+      <h3>Legado</h3>
+      <p>Sigo o legado daqueles que me ensinaram pelo exemplo. Tudo o que faço no tatame é uma tentativa de honrar o que recebi: a forma de ensinar, de ouvir e de cuidar dos alunos. Se algo permanece no meu judô, é porque primeiro foi vivido por eles.</p>
+    </div>
+  </section>
+
+  <section id="trajetoria" class="secao secao--larga" data-so="judo">
+    <img class="arte arte--fundo arte--suave" src="assets/img/judo-chegada.webp" alt="" loading="lazy">
+    <div class="painel painel--cabecalho revelar">
+      <span class="rotulo">03</span>
+      <h2>Minha trajetória no judô.</h2>
+      <p>Minha trajetória como professor começa em 2017, dando forma a uma história construída com responsabilidade, compromisso e o desejo de ensinar como aprendi.</p>
+    </div>
+    <ol class="filme" tabindex="0" aria-label="Linha do tempo, role para o lado">
+      <li class="painel"><span class="ano">2017</span><h3>O início com responsabilidade</h3><p>Em 2017 iniciei meu trabalho como professor de judô na academia MrFit. Naquele momento, ainda faixa marrom, o medo e a insegurança estavam presentes. Mesmo assim, segui com o respaldo e a confiança do meu professor para conduzir aqueles alunos. Desde o início, meu compromisso foi oferecer um ensino sério, responsável e respeitoso, priorizando a formação humana antes de qualquer resultado.</p></li>
+      <li class="painel"><span class="ano">2018</span><h3>Consolidação e faixa preta</h3><p>Em 2018 veio a graduação à faixa preta, marcando uma nova etapa de responsabilidade no ensino. Nesse mesmo período, passamos para um novo dojô. Um espaço menor, simples, mas cheio de esperança, onde o trabalho continuou a se estruturar com base na disciplina, na constância e no cuidado com os alunos.</p></li>
+      <li class="painel"><span class="ano">2019</span><h3>Crescimento e interrupção inesperada</h3><p>Em 2019 houve a expansão para um dojô maior, reflexo da evolução do trabalho e da confiança construída com os alunos e famílias. Pouco tempo depois, fomos surpreendidos pela pandemia, que interrompeu treinos, rotinas e planos, exigindo paciência, adaptação e resiliência.</p></li>
+      <li class="painel"><span class="ano">2021</span><h3>Retomada e reconstrução</h3><p>Após o período mais crítico da pandemia, em 2021 retomamos as atividades de forma gradual, inicialmente no teto da minha própria casa. Com o tempo, conseguimos avançar para um espaço ainda maior, reafirmando que o judô não depende apenas de estrutura, mas de compromisso e continuidade.</p></li>
+      <li class="painel"><span class="ano">2022</span><h3>Amadurecimento no caminho</h3><p>Em 2022 recebi a graduação ao 2º Dan, um marco que representou amadurecimento técnico e pedagógico. Esse momento reforçou minha responsabilidade como professor e formador, consolidando valores que busco transmitir diariamente no tatame.</p></li>
+      <li class="painel"><span class="ano">2023</span><h3>Expansão do propósito e união da equipe</h3><p>Em 2023 iniciamos, em paralelo, um trabalho em Paraty, apoiando um grupo de judocas que estavam sem sensei. Com o tempo, esse grupo passou a integrar o Judô Clube Solera (JCS), fortalecendo o senso de equipe, pertencimento e continuidade do ensino. Nesse mesmo período, atuamos no Clube do Frade e realizamos a 1ª Copa Solera de Judô, um evento marcante e de grande sucesso. Apesar dos resultados positivos, enfrentamos dificuldades estruturais que nos levaram a buscar novos caminhos para manter o trabalho com dignidade.</p></li>
+      <li class="painel"><span class="ano">2024</span><h3>Um marco no legado</h3><p>Em 2024 alcançamos um momento histórico: a formação do primeiro faixa preta formado integralmente sob minha orientação, João Vitor Euzébio Santos. Esse marco simboliza um ciclo completo de ensino, acompanhamento e responsabilidade, refletindo o compromisso com a formação sólida e contínua dos alunos.</p></li>
+      <li class="painel"><span class="ano">2025</span><h3>Recomeço e continuidade</h3><p>Em 2025, com a perda do espaço no Frade, me mudei para Volta Redonda, onde passei a dar aulas de judô na Academia 63. Esse período faz parte da minha trajetória como professor.</p></li>
+      <li class="painel painel--agora"><span class="ano">Hoje</span><h3>Atleta e árbitro</h3><p>Hoje treino na Equipe de Judô da Prefeitura de Piraí e atuo como árbitro e atleta. No momento, não estou dando aulas.</p></li>
+    </ol>
+    <p class="nota revelar">Minha trajetória reúne o que vivi como professor e minha atuação atual como árbitro e atleta. O respeito que aprendi no judô segue presente no treino e na competição.</p>
+  </section>
+
+  <section id="judo-projetos" class="secao secao--larga" data-so="judo">
+    <div class="painel painel--cabecalho revelar">
+      <span class="rotulo">04</span>
+      <h2>Quando o judô encontra a tecnologia.</h2>
+      <p>Projetos do meu portfólio ligados ao esporte, à organização de competições e à presença digital do judô.</p>
+    </div>
+    <div class="cartoes cartoes--projetos">
+      <article class="painel cartao projeto revelar">
+        <img src="assets/projects/shiai-system.jpg" alt="Tela do Shiai Sistem" loading="lazy">
+        <h3>Shiai Sistem</h3>
+        <p>Gestão de competições: inscrições, dados de atletas e operação de eventos.</p>
+        <a class="link" href="https://www.shiaisitem.com.br/" target="_blank" rel="noreferrer">Ver projeto</a>
+      </article>
+      <article class="painel cartao projeto revelar">
+        <img src="assets/projects/keiko-fukuda.jpg" alt="Site da Escola de Judô Keiko Fukuda" loading="lazy">
+        <h3>Escola de Judô Keiko Fukuda</h3>
+        <p>Presença digital e organização de informações da escola.</p>
+        <a class="link" href="https://judokeikofukuda.com.br/" target="_blank" rel="noreferrer">Ver projeto</a>
+      </article>
+      <article class="painel cartao projeto revelar">
+        <img src="assets/projects/sisarb.jpg" alt="Tela do SISARB" loading="lazy">
+        <h3>SISARB</h3>
+        <p>Plataforma de arbitragem.</p>
+        <a class="link" href="https://referee-fjerj-045f4381b000.herokuapp.com/" target="_blank" rel="noreferrer">Ver projeto</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ CONTATO (compartilhado) ═══════════════════════════ -->
+  <section id="contact" class="secao secao--contato">
+    <img class="arte arte--fundo arte--suave" src="assets/img/corredor.webp" alt="" loading="lazy">
+    <div class="painel painel--form revelar">
+      <span class="rotulo">05</span>
+      <h2>Vamos conversar</h2>
+      <p>Para conversar sobre tecnologia, projetos ou minha atuação no judô, entre em contato.</p>
+      <p data-so="judo">Atuo como árbitro e atleta e treino na Equipe de Judô da Prefeitura de Piraí. Para falar sobre judô, arbitragem ou projetos ligados ao esporte, entre em contato. No momento, não estou dando aulas.</p>
+      <ul class="canais">
+        <li><a href="https://wa.me/5524999582526" target="_blank" rel="noreferrer">WhatsApp (24) 99958-2526</a></li>
+        <li><a href="mailto:vinnylive1@gmail.com">vinnylive1@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/vinicius-oliveira-0457a4a0" target="_blank" rel="noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/vinicius-lier" target="_blank" rel="noreferrer">GitHub</a></li>
+        <li><a href="https://www.instagram.com/senseivinicius1/" target="_blank" rel="noreferrer">Instagram</a></li>
+      </ul>
+      <form class="form" novalidate>
+        <div class="campo">
+          <label for="f-nome">Seu nome</label>
+          <input id="f-nome" name="nome" autocomplete="name" required>
+        </div>
+        <div class="campo">
+          <label for="f-assunto">Assunto</label>
+          <select id="f-assunto" name="assunto">
+            <option>Tecnologia e projetos</option>
+            <option>Judô</option>
+            <option>Outro assunto</option>
+          </select>
+        </div>
+        <div class="campo campo--inteiro">
+          <label for="f-msg">Mensagem</label>
+          <textarea id="f-msg" name="mensagem" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="botao campo--inteiro">Abrir conversa no WhatsApp</button>
+        <p class="form-status campo--inteiro" role="status" aria-live="polite">A mensagem abre no WhatsApp para você revisar e enviar. Nada fica armazenado neste site.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="painel rodape-painel">
+    <span class="marca-texto">Vinícius Oliveira</span>
+    <span><a href="curriculo.html">Currículo</a> · <a href="assets/curriculo-marcus-vinicius-oliveira.pdf">PDF</a></span>
+    <span>© <span data-ano></span> Vinícius Oliveira</span>
+  </div>
+</footer>
+
+<a class="whats" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+</a>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
