@@ -218,14 +218,49 @@
       cenas.forEach((c, i) => { c.classList.toggle("ativa", i === k); c.classList.toggle("saiu", i < k); c.setAttribute("aria-hidden", String(i !== k)); });
       pontos.forEach((b, i) => b.setAttribute("aria-current", String(i === k)));
     };
-    const rolar = () => {
+    let rolar = () => {
       const r = historia.getBoundingClientRect();
       if (r.bottom < 0 || r.top > innerHeight) return;
       const p = Math.min(1, Math.max(0, -r.top / (curso() || 1)));
       palco.style.setProperty("--p", p.toFixed(4));
       marcar(Math.min(cenas.length - 1, Math.floor(p * cenas.length)));
     };
-    if (reduzir) { cenas.forEach((c) => c.classList.add("ativa")); }
+    // Tai otoshi real: um quadro por posição de rolagem
+    const tv = historia.querySelector(".historia-video");
+    let desenharTai = () => {};
+    if (tv) {
+      const n = Number(tv.dataset.quadros), padrao = tv.dataset.src;
+      const imgs = [], tctx = tv.getContext("2d");
+      let carregado = false, ultimo = -1;
+      const pronto = (i) => imgs[i] && imgs[i].complete && imgs[i].naturalWidth;
+      const carregarTai = () => {
+        if (carregado) return; carregado = true;
+        for (let i = 0; i < n; i++) { const im = new Image(); im.decoding = "async"; im.src = padrao.replace("{n}", String(i + 1).padStart(4, "0")); im.onload = () => { if (ultimo < 0 || i === ultimo) desenharTai(null, true); }; imgs[i] = im; }
+      };
+      let alvoTai = 0;
+      desenharTai = (p, forcar) => {
+        if (p != null) alvoTai = Math.round(p * (n - 1));
+        let i = alvoTai;
+        for (let d = 0; d < n && !pronto(i); d++) i = pronto(alvoTai - d) ? alvoTai - d : alvoTai + d;
+        if (!pronto(i) || (i === ultimo && !forcar)) return;
+        const dpr = Math.min(devicePixelRatio || 1, 2), cw = Math.round(tv.clientWidth * dpr), ch = Math.round(tv.clientHeight * dpr);
+        if (!cw || !ch) return;
+        if (tv.width !== cw || tv.height !== ch) { tv.width = cw; tv.height = ch; }
+        const im = imgs[i], e = Math.max(cw / im.naturalWidth, ch / im.naturalHeight), w = im.naturalWidth * e, h = im.naturalHeight * e;
+        tctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
+        ultimo = i;
+      };
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) { carregarTai(); desenharTai(null, true); } }, { rootMargin: "100% 0px" }).observe(historia);
+      addEventListener("resize", () => desenharTai(null, true));
+    }
+    const rolarOriginal = rolar;
+    rolar = () => {
+      rolarOriginal();
+      const v = parseFloat(palco.style.getPropertyValue("--p") || 0);
+      // o golpe acontece entre 10% e 90% do capítulo; antes e depois fica parado no início/fim
+      desenharTai(Math.min(1, Math.max(0, (v - 0.1) / 0.8)));
+    };
+    if (reduzir) { cenas.forEach((c) => c.classList.add("ativa")); desenharTai(0.55); }
     else { addEventListener("scroll", () => requestAnimationFrame(rolar), { passive: true }); rolar(); }
     pontos.forEach((b) => b.addEventListener("click", () => {
       const n = Number(b.dataset.cenaIr);
