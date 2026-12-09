@@ -204,22 +204,83 @@
     whats.href = `https://wa.me/${num}?text=${encodeURIComponent(S.whatsapp.mensagem || "")}`;
   }
 
-  /* ── História: uma cena por vez (setas e teclado) ─────────────────────── */
-  const historia = document.querySelector(".historia");
+  /* ── História: capítulo em tela cheia guiado pela rolagem ─────────────── */
+  const historia = document.querySelector(".historia-rolo");
   if (historia) {
+    const palco = historia.querySelector(".historia-palco");
     const cenas = [...historia.querySelectorAll("[data-cena]")];
-    const contador = historia.querySelector("[data-cena-contador]");
-    let k = 0;
-    const ir = (n) => {
-      k = (n + cenas.length) % cenas.length;
-      cenas.forEach((c, i) => (c.hidden = i !== k));
-      contador.textContent = `${k + 1} / ${cenas.length}`;
+    const pontos = [...historia.querySelectorAll("[data-cena-ir]")];
+    let k = -1;
+    const curso = () => historia.offsetHeight - innerHeight;
+    const marcar = (n) => {
+      if (n === k) return;
+      k = n;
+      cenas.forEach((c, i) => { c.classList.toggle("ativa", i === k); c.classList.toggle("saiu", i < k); c.setAttribute("aria-hidden", String(i !== k)); });
+      pontos.forEach((b, i) => b.setAttribute("aria-current", String(i === k)));
     };
-    historia.querySelectorAll("[data-cena-passo]").forEach((b) => b.addEventListener("click", () => ir(k + Number(b.dataset.cenaPasso))));
-    historia.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") ir(k + 1);
-      if (e.key === "ArrowLeft") ir(k - 1);
-    });
+    const rolar = () => {
+      const r = historia.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const p = Math.min(1, Math.max(0, -r.top / (curso() || 1)));
+      palco.style.setProperty("--p", p.toFixed(4));
+      marcar(Math.min(cenas.length - 1, Math.floor(p * cenas.length)));
+    };
+    if (reduzir) { cenas.forEach((c) => c.classList.add("ativa")); }
+    else { addEventListener("scroll", () => requestAnimationFrame(rolar), { passive: true }); rolar(); }
+    pontos.forEach((b) => b.addEventListener("click", () => {
+      const n = Number(b.dataset.cenaIr);
+      scrollTo({ top: historia.offsetTop + curso() * ((n + 0.5) / cenas.length), behavior: reduzir ? "auto" : "smooth" });
+    }));
+
+    // Pétalas de cerejeira vermelhas caindo sobre a cena (só enquanto visível)
+    const tela = historia.querySelector(".petalas");
+    if (tela && !reduzir) {
+      const ctx = tela.getContext("2d");
+      const cores = ["#c8102e", "#e0303c", "#a50d22", "#f0525c"];
+      let ps = [], vivo = false, w = 0, h = 0, dpr = 1;
+      const nova = (topo) => ({
+        x: Math.random() * w, y: topo ? -20 - Math.random() * h * 0.3 : Math.random() * h,
+        r: 8 + Math.random() * 11, vy: 0.35 + Math.random() * 0.7, vx: -0.25 - Math.random() * 0.5,
+        a: Math.random() * Math.PI * 2, va: (Math.random() - 0.5) * 0.03, f: Math.random() * Math.PI * 2,
+        cor: cores[(Math.random() * cores.length) | 0], o: 0.55 + Math.random() * 0.4,
+      });
+      const medir = () => {
+        dpr = Math.min(devicePixelRatio || 1, 2);
+        w = tela.clientWidth; h = tela.clientHeight;
+        tela.width = w * dpr; tela.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const n = Math.round(Math.min(42, Math.max(16, w / 34)));
+        ps = Array.from({ length: n }, () => nova(false));
+      };
+      const petala = (q) => {
+        ctx.save();
+        ctx.translate(q.x, q.y); ctx.rotate(q.a);
+        ctx.scale(1, 0.55 + 0.45 * Math.abs(Math.sin(q.f))); // vira no ar
+        ctx.globalAlpha = q.o; ctx.fillStyle = q.cor;
+        ctx.beginPath();
+        ctx.moveTo(0, -q.r);
+        ctx.bezierCurveTo(q.r * 0.9, -q.r * 0.6, q.r * 0.7, q.r * 0.7, 0, q.r);
+        ctx.bezierCurveTo(-q.r * 0.7, q.r * 0.7, -q.r * 0.9, -q.r * 0.6, 0, -q.r);
+        ctx.fill();
+        ctx.restore();
+      };
+      const passo = () => {
+        if (!vivo) return;
+        ctx.clearRect(0, 0, w, h);
+        for (const q of ps) {
+          q.f += 0.03; q.a += q.va;
+          q.x += q.vx + Math.sin(q.f) * 0.6; q.y += q.vy;
+          if (q.y > h + 20 || q.x < -30) Object.assign(q, nova(true));
+          petala(q);
+        }
+        requestAnimationFrame(passo);
+      };
+      new IntersectionObserver(([e]) => {
+        const era = vivo; vivo = e.isIntersecting;
+        if (vivo && !era) { if (!w) medir(); requestAnimationFrame(passo); }
+      }).observe(historia);
+      addEventListener("resize", () => { if (w) medir(); });
+    }
   }
 
   /* ── Formulário → abre a conversa no WhatsApp (nada é armazenado) ─────── */

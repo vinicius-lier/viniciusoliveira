@@ -252,29 +252,63 @@
 
   <!-- ═══════════════════════════ JUDÔ ═══════════════════════════ -->
 
-  <section id="historia" class="secao" data-so="judo">
-    <img class="arte arte--direita" src="assets/img/dojo.webp" alt="" loading="lazy">
-    <div class="secao-grade">
-      <div class="painel revelar">
+  <section id="historia" class="historia-rolo" data-so="judo" style="--cenas: 9" aria-label="Uma história que passa pelo judô">
+    <div class="historia-palco">
+      <img class="historia-fundo" src="assets/img/dojo.webp" alt="" loading="lazy">
+      <canvas class="petalas" aria-hidden="true"></canvas>
+      <img class="historia-logo" src="assets/img/logo-judo.webp" alt="" width="455" height="392" loading="lazy">
+      <div class="historia-cab">
         <span class="rotulo">01</span>
         <h2>Uma história que passa pelo judô.</h2>
-        <div class="historia" aria-roledescription="carrossel" aria-label="História pessoal">
-          <article class="cena" data-cena><h3>Onde tudo era instável</h3><p>Nem todo caminho começa em terreno firme.<br>Cresci entre casas, parentes e ausências.<br>Aprendi cedo a me adaptar,<br>mas ainda não sabia onde pertencer.</p></article>
-          <article class="cena" data-cena hidden><h3>O primeiro contato com o caminho</h3><p>Aos 8 anos, o judô entrou na minha vida.<br>Não como um sonho,<br>mas como uma possibilidade.</p></article>
-          <article class="cena" data-cena hidden><h3>Ordem em meio ao caos</h3><p>Sempre fui pacífico.<br>O judô me ensinou ordem, limite<br>e respeito quando tudo parecia disperso.</p></article>
-          <article class="cena" data-cena hidden><h3>Quando o caminho foi interrompido</h3><p>Aos 12 anos, fui afastado do judô.<br>Um erro.<br>Justamente o que me mantinha alinhado<br>foi retirado de mim.</p></article>
-          <article class="cena" data-cena hidden><h3>O retorno não foi por acaso</h3><p>Aos 15 anos, retornei.<br>Outra cidade. Outro sensei.<br>Competição, pertencimento<br>e acolhimento.</p></article>
-          <article class="cena" data-cena hidden><h3>A primeira grande prova</h3><p>A faixa marrom veio acompanhada<br>da primeira grande lesão.<br>Medo, dor<br>e a decisão de continuar.</p></article>
-          <article class="cena" data-cena hidden><h3>Novos ciclos exigem novas posturas</h3><p>A vida trouxe mudanças.<br>Outro lugar. Outro dojô.<br>Um novo pilar no caminho.</p></article>
-          <article class="cena" data-cena hidden><h3>Quando ensinar se tornou inevitável</h3><p>Ensinar passou a ser a forma<br>de devolver tudo o que recebi.<br>O judô deixou de ser prática.<br>Tornou-se propósito.</p></article>
-          <article class="cena" data-cena hidden><h3>O que permanece</h3><p>Hoje, sigo como árbitro e atleta.<br>Treino na Equipe de Judô da Prefeitura de Piraí.<br>O que aprendi ensinando permanece comigo.</p></article>
-          <div class="controles">
-            <button type="button" data-cena-passo="-1" aria-label="Cena anterior">←</button>
-            <span data-cena-contador aria-live="polite">1 / 9</span>
-            <button type="button" data-cena-passo="1" aria-label="Próxima cena">→</button>
-          </div>
-        </div>
       </div>
+      <div class="historia-cenas">
+        <article class="cena" data-cena>
+          <span class="cena-num" aria-hidden="true">01</span>
+          <h3><span class="linha" style="--i:0">Onde tudo era instável</span></h3>
+          <p><span class="linha" style="--i:1">Nem todo caminho começa em terreno firme.</span><span class="linha" style="--i:2">Cresci entre casas, parentes e ausências.</span><span class="linha" style="--i:3">Aprendi cedo a me adaptar,</span><span class="linha" style="--i:4">mas ainda não sabia onde pertencer.</span></p>
+        </article>
+        <article class="cena" data-cena>
+          <span class="cena-num" aria-hidden="true">02</span>
+          <h3><span class="linha" style="--i:0">O primeiro contato com o caminho</span></h3>
+          <p><span class="linha" style="--i:1">Aos 8 anos, o judô entrou na minha vida.</span><span class="linha" style="--i:2">Não como um sonho,</span><span class="linha" style="--i:3">mas como uma possibilidade.</span></p>
+        </article>
+        <article class="cena" data-cena>
+          <span class="cena-num" aria-hidden="true">03</span>
+          <h3><span class="linha" style="--i:0">Ordem em meio ao caos</span></h3>
+          <p><span class="linha" style="--i:1">Sempre fui pacífico.</span><span class="linha" style="--i:2">O judô me ensinou ordem, limite</span><span class="linha" style="--i:3">e respeito quando tudo parecia disperso.</span></p>
+        </article>
+        <article class="cena" data-cena>
+          <span class="cena-num" aria-hidden="true">04</span>
+          <h3><span class="linha" style="--i:0">Quando o caminho foi interrompido</span></h3>
+          <p><span class="linha" style="--i:1">Aos 12 anos, fui afastado do judô.</span><span class="linha" style="--i:2">Um erro.</span><span class="linha" style="--i:3">Justamente o que me mantinha alinhado</span><span class="linha" style="--i:4">foi retirado de mim.</span></p>
+        </article>
+        <article class="cena" data-cena>
+          <span class="cena-num" aria-hidden="true">05</span>
+          <h3><span class="linha" style="--i:0">O retorno não foi por acaso</span></h3>
+          <p><span class="linha" style="--i:1">Aos 15 anos, retornei.</span><span class="linha" style="--i:2">Outra cidade. Outro sensei.</span><span class="linha" style="--i:3">Competição, pertencimento</span><span class="linha" style="--i:4">e acolhimento.</span></p>
+        </article>
+        <article class="cena" data-cena>
+          <span class="cena-num" aria-hidden="true">06</span>
+          <h3><span class="linha" style="--i:0">A primeira grande prova</span></h3>
+          <p><span class="linha" style="--i:1">A faixa marrom veio acompanhada</span><span class="linha" style="--i:2">da primeira grande lesão.</span><span class="linha" style="--i:3">Medo, dor</span><span class="linha" style="--i:4">e a decisão de continuar.</span></p>
+        </article>
+        <article class="cena" data-cena>
+          <span class="cena-num" aria-hidden="true">07</span>
+          <h3><span class="linha" style="--i:0">Novos ciclos exigem novas posturas</span></h3>
+          <p><span class="linha" style="--i:1">A vida trouxe mudanças.</span><span class="linha" style="--i:2">Outro lugar. Outro dojô.</span><span class="linha" style="--i:3">Um novo pilar no caminho.</span></p>
+        </article>
+        <article class="cena" data-cena>
+          <span class="cena-num" aria-hidden="true">08</span>
+          <h3><span class="linha" style="--i:0">Quando ensinar se tornou inevitável</span></h3>
+          <p><span class="linha" style="--i:1">Ensinar passou a ser a forma</span><span class="linha" style="--i:2">de devolver tudo o que recebi.</span><span class="linha" style="--i:3">O judô deixou de ser prática.</span><span class="linha" style="--i:4">Tornou-se propósito.</span></p>
+        </article>
+        <article class="cena" data-cena>
+          <span class="cena-num" aria-hidden="true">09</span>
+          <h3><span class="linha" style="--i:0">O que permanece</span></h3>
+          <p><span class="linha" style="--i:1">Hoje, sigo como árbitro e atleta.</span><span class="linha" style="--i:2">Treino na Equipe de Judô da Prefeitura de Piraí.</span><span class="linha" style="--i:3">O que aprendi ensinando permanece comigo.</span></p>
+        </article>
+      </div>
+      <ol class="historia-pontos" aria-label="Cenas da história"><li><button type="button" data-cena-ir="0" aria-label="Cena 1"></button></li><li><button type="button" data-cena-ir="1" aria-label="Cena 2"></button></li><li><button type="button" data-cena-ir="2" aria-label="Cena 3"></button></li><li><button type="button" data-cena-ir="3" aria-label="Cena 4"></button></li><li><button type="button" data-cena-ir="4" aria-label="Cena 5"></button></li><li><button type="button" data-cena-ir="5" aria-label="Cena 6"></button></li><li><button type="button" data-cena-ir="6" aria-label="Cena 7"></button></li><li><button type="button" data-cena-ir="7" aria-label="Cena 8"></button></li><li><button type="button" data-cena-ir="8" aria-label="Cena 9"></button></li></ol>
     </div>
   </section>
 
@@ -290,9 +324,9 @@
         <h3 class="creditos-titulo">Senseis da minha caminhada</h3>
         <p>Estes senseis não apenas ensinaram judô. Eles estiveram presentes quando a vida exigiu mais do que técnica. Minha gratidão é eterna.</p>
         <dl>
-          <dt><a href="https://www.instagram.com/sensei.claudioleonardo/" target="_blank" rel="noreferrer">Sensei Cláudio Leonardo</a></dt>
+          <dt><img class="avatar" src="assets/judo/senseis/Claudio.webp" alt="Sensei Cláudio Leonardo" width="150" height="150" loading="lazy"><a href="https://www.instagram.com/sensei.claudioleonardo/" target="_blank" rel="noreferrer">Sensei Cláudio Leonardo</a></dt>
           <dd>Gratidão por ter acreditado, acolhido e ensinado quando eu mais precisei. Parte do que sou no tatame vem do que aprendi com você.</dd>
-          <dt><a href="https://www.instagram.com/judoclubesolera/" target="_blank" rel="noreferrer">Sensei José Roberto Solera</a></dt>
+          <dt><img class="avatar" src="assets/judo/senseis/Solera.webp" alt="Sensei José Roberto Solera" width="150" height="150" loading="lazy"><a href="https://www.instagram.com/judoclubesolera/" target="_blank" rel="noreferrer">Sensei José Roberto Solera</a></dt>
           <dd>Obrigado por confiar, orientar e abrir caminhos. Ensinar se tornou propósito a partir do que aprendi ao seu lado.</dd>
         </dl>
       </div>
@@ -300,9 +334,9 @@
         <h3 class="creditos-titulo">Senseis que me inspiram</h3>
         <p>Além daqueles que caminharam comigo, há senseis que me inspiram pela postura, pelo ensino e pela forma como representam o judô.</p>
         <dl>
-          <dt><a href="https://www.instagram.com/deridesdecastro/" target="_blank" rel="noreferrer">Sensei Derides de Castro</a></dt>
-          <dt><a href="https://www.instagram.com/heliodeooliveiraazho/" target="_blank" rel="noreferrer">Sensei Hélio de Oliveira</a></dt>
-          <dt><a href="https://www.instagram.com/alexandrexrcunha/" target="_blank" rel="noreferrer">Sensei Alexandre Xavier</a></dt>
+          <dt><img class="avatar" src="assets/judo/senseis/Derides.webp" alt="Sensei Derides de Castro" width="150" height="150" loading="lazy"><a href="https://www.instagram.com/deridesdecastro/" target="_blank" rel="noreferrer">Sensei Derides de Castro</a></dt>
+          <dt><img class="avatar" src="assets/judo/senseis/heliooliveira.webp" alt="Sensei Hélio de Oliveira" width="150" height="150" loading="lazy"><a href="https://www.instagram.com/heliodeooliveiraazho/" target="_blank" rel="noreferrer">Sensei Hélio de Oliveira</a></dt>
+          <dt><img class="avatar" src="assets/judo/senseis/alexandre.webp" alt="Sensei Alexandre Xavier" width="150" height="150" loading="lazy"><a href="https://www.instagram.com/alexandrexrcunha/" target="_blank" rel="noreferrer">Sensei Alexandre Xavier</a></dt>
           <dd>Inspiração pela postura, pelo respeito ao judô e pelo compromisso com a formação humana.</dd>
         </dl>
       </div>
@@ -334,14 +368,14 @@
       <p>Minha trajetória como professor começa em 2017, dando forma a uma história construída com responsabilidade, compromisso e o desejo de ensinar como aprendi.</p>
     </div>
     <ol class="filme" tabindex="0" aria-label="Linha do tempo, role para o lado">
-      <li class="painel"><span class="ano">2017</span><h3>O início com responsabilidade</h3><p>Em 2017 iniciei meu trabalho como professor de judô na academia MrFit. Naquele momento, ainda faixa marrom, o medo e a insegurança estavam presentes. Mesmo assim, segui com o respaldo e a confiança do meu professor para conduzir aqueles alunos. Desde o início, meu compromisso foi oferecer um ensino sério, responsável e respeitoso, priorizando a formação humana antes de qualquer resultado.</p></li>
-      <li class="painel"><span class="ano">2018</span><h3>Consolidação e faixa preta</h3><p>Em 2018 veio a graduação à faixa preta, marcando uma nova etapa de responsabilidade no ensino. Nesse mesmo período, passamos para um novo dojô. Um espaço menor, simples, mas cheio de esperança, onde o trabalho continuou a se estruturar com base na disciplina, na constância e no cuidado com os alunos.</p></li>
-      <li class="painel"><span class="ano">2019</span><h3>Crescimento e interrupção inesperada</h3><p>Em 2019 houve a expansão para um dojô maior, reflexo da evolução do trabalho e da confiança construída com os alunos e famílias. Pouco tempo depois, fomos surpreendidos pela pandemia, que interrompeu treinos, rotinas e planos, exigindo paciência, adaptação e resiliência.</p></li>
-      <li class="painel"><span class="ano">2021</span><h3>Retomada e reconstrução</h3><p>Após o período mais crítico da pandemia, em 2021 retomamos as atividades de forma gradual, inicialmente no teto da minha própria casa. Com o tempo, conseguimos avançar para um espaço ainda maior, reafirmando que o judô não depende apenas de estrutura, mas de compromisso e continuidade.</p></li>
-      <li class="painel"><span class="ano">2022</span><h3>Amadurecimento no caminho</h3><p>Em 2022 recebi a graduação ao 2º Dan, um marco que representou amadurecimento técnico e pedagógico. Esse momento reforçou minha responsabilidade como professor e formador, consolidando valores que busco transmitir diariamente no tatame.</p></li>
-      <li class="painel"><span class="ano">2023</span><h3>Expansão do propósito e união da equipe</h3><p>Em 2023 iniciamos, em paralelo, um trabalho em Paraty, apoiando um grupo de judocas que estavam sem sensei. Com o tempo, esse grupo passou a integrar o Judô Clube Solera (JCS), fortalecendo o senso de equipe, pertencimento e continuidade do ensino. Nesse mesmo período, atuamos no Clube do Frade e realizamos a 1ª Copa Solera de Judô, um evento marcante e de grande sucesso. Apesar dos resultados positivos, enfrentamos dificuldades estruturais que nos levaram a buscar novos caminhos para manter o trabalho com dignidade.</p></li>
-      <li class="painel"><span class="ano">2024</span><h3>Um marco no legado</h3><p>Em 2024 alcançamos um momento histórico: a formação do primeiro faixa preta formado integralmente sob minha orientação, João Vitor Euzébio Santos. Esse marco simboliza um ciclo completo de ensino, acompanhamento e responsabilidade, refletindo o compromisso com a formação sólida e contínua dos alunos.</p></li>
-      <li class="painel"><span class="ano">2025</span><h3>Recomeço e continuidade</h3><p>Em 2025, com a perda do espaço no Frade, me mudei para Volta Redonda, onde passei a dar aulas de judô na Academia 63. Esse período faz parte da minha trajetória como professor.</p></li>
+      <li class="painel"><figure class="filme-foto"><img src="assets/judo/trajetoria/2017.webp" alt="2017 — academia MrFit" width="1200" height="675" loading="lazy"></figure><span class="ano">2017</span><h3>O início com responsabilidade</h3><p>Em 2017 iniciei meu trabalho como professor de judô na academia MrFit. Naquele momento, ainda faixa marrom, o medo e a insegurança estavam presentes. Mesmo assim, segui com o respaldo e a confiança do meu professor para conduzir aqueles alunos. Desde o início, meu compromisso foi oferecer um ensino sério, responsável e respeitoso, priorizando a formação humana antes de qualquer resultado.</p></li>
+      <li class="painel"><figure class="filme-foto"><img src="assets/judo/trajetoria/2018.webp" alt="2018 — faixa preta" width="675" height="1200" loading="lazy"></figure><span class="ano">2018</span><h3>Consolidação e faixa preta</h3><p>Em 2018 veio a graduação à faixa preta, marcando uma nova etapa de responsabilidade no ensino. Nesse mesmo período, passamos para um novo dojô. Um espaço menor, simples, mas cheio de esperança, onde o trabalho continuou a se estruturar com base na disciplina, na constância e no cuidado com os alunos.</p></li>
+      <li class="painel"><figure class="filme-foto"><img src="assets/judo/trajetoria/2019.webp" alt="2019 — dojô maior" width="1200" height="675" loading="lazy"></figure><span class="ano">2019</span><h3>Crescimento e interrupção inesperada</h3><p>Em 2019 houve a expansão para um dojô maior, reflexo da evolução do trabalho e da confiança construída com os alunos e famílias. Pouco tempo depois, fomos surpreendidos pela pandemia, que interrompeu treinos, rotinas e planos, exigindo paciência, adaptação e resiliência.</p></li>
+      <li class="painel"><figure class="filme-foto"><img src="assets/judo/trajetoria/2021.webp" alt="2021 — retomada no telhado" width="900" height="1200" loading="lazy"></figure><span class="ano">2021</span><h3>Retomada e reconstrução</h3><p>Após o período mais crítico da pandemia, em 2021 retomamos as atividades de forma gradual, inicialmente no teto da minha própria casa. Com o tempo, conseguimos avançar para um espaço ainda maior, reafirmando que o judô não depende apenas de estrutura, mas de compromisso e continuidade.</p></li>
+      <li class="painel"><figure class="filme-foto"><img src="assets/judo/trajetoria/2022.webp" alt="2022 — 2º Dan" width="801" height="1200" loading="lazy"></figure><span class="ano">2022</span><h3>Amadurecimento no caminho</h3><p>Em 2022 recebi a graduação ao 2º Dan, um marco que representou amadurecimento técnico e pedagógico. Esse momento reforçou minha responsabilidade como professor e formador, consolidando valores que busco transmitir diariamente no tatame.</p></li>
+      <li class="painel"><figure class="filme-foto"><img src="assets/judo/trajetoria/2023.webp" alt="2023 — Paraty e Copa Solera" width="1200" height="900" loading="lazy"></figure><span class="ano">2023</span><h3>Expansão do propósito e união da equipe</h3><p>Em 2023 iniciamos, em paralelo, um trabalho em Paraty, apoiando um grupo de judocas que estavam sem sensei. Com o tempo, esse grupo passou a integrar o Judô Clube Solera (JCS), fortalecendo o senso de equipe, pertencimento e continuidade do ensino. Nesse mesmo período, atuamos no Clube do Frade e realizamos a 1ª Copa Solera de Judô, um evento marcante e de grande sucesso. Apesar dos resultados positivos, enfrentamos dificuldades estruturais que nos levaram a buscar novos caminhos para manter o trabalho com dignidade.</p></li>
+      <li class="painel"><figure class="filme-foto"><img src="assets/judo/trajetoria/2024.webp" alt="2024 — faixa preta" width="800" height="1200" loading="lazy"></figure><span class="ano">2024</span><h3>Um marco no legado</h3><p>Em 2024 alcançamos um momento histórico: a formação do primeiro faixa preta formado integralmente sob minha orientação, João Vitor Euzébio Santos. Esse marco simboliza um ciclo completo de ensino, acompanhamento e responsabilidade, refletindo o compromisso com a formação sólida e contínua dos alunos.</p></li>
+      <li class="painel"><figure class="filme-foto"><img src="assets/judo/trajetoria/2025.webp" alt="2025 — Volta Redonda" width="675" height="1200" loading="lazy"></figure><span class="ano">2025</span><h3>Recomeço e continuidade</h3><p>Em 2025, com a perda do espaço no Frade, me mudei para Volta Redonda, onde passei a dar aulas de judô na Academia 63. Esse período faz parte da minha trajetória como professor.</p></li>
       <li class="painel painel--agora"><span class="ano">Hoje</span><h3>Atleta e árbitro</h3><p>Hoje treino na Equipe de Judô da Prefeitura de Piraí e atuo como árbitro e atleta. No momento, não estou dando aulas.</p></li>
     </ol>
     <p class="nota revelar">Minha trajetória reúne o que vivi como professor e minha atuação atual como árbitro e atleta. O respeito que aprendi no judô segue presente no treino e na competição.</p>
