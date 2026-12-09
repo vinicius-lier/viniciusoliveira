@@ -1,34 +1,41 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-
+<!doctype html>
+<html lang="pt-BR" data-mundo="ti">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Currículo — Marcus Vinicius Marques Oliveira</title>
-    <meta name="description"
-        content="Currículo de Marcus Vinicius Marques Oliveira: Analista de TI, Redes e Telecomunicações, Automação e Desenvolvimento.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-    <link rel="icon" href="./assets/brand/vo-fibra.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./style.css">
-    <link rel="stylesheet" href="./curriculo.css?v=identidade-1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Currículo — Marcus Vinicius Marques Oliveira</title>
+  <meta name="description" content="Currículo de Marcus Vinicius Marques Oliveira: Analista de TI, Redes e Telecomunicações, Automação e Desenvolvimento.">
+  <meta name="theme-color" content="#070b16">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="documento.css">
 </head>
+<body class="doc-pagina">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<body class="curriculo-page">
-    <a class="cv-skip" href="#curriculo">Pular para o currículo</a>
-    <header class="cv-nav">
-        <a class="cv-brand" href="index.html#tecnologia" aria-label="Vinícius Oliveira, início"><img src="./assets/brand/vo-fibra.svg" alt="" width="320" height="164"><span>VINÍCIUS<span>OLIVEIRA</span></span></a>
-        <nav aria-label="Navegação principal"><a href="index.html#tecnologia">Tecnologia</a><a href="index.html#judo">Judô</a><a href="index.html#projects">Projetos</a><a href="index.html#contact">Contato</a><a href="curriculo.html" aria-current="page">Currículo</a></nav>
-    </header>
-    <div class="layout">
-        <main class="main-content">
-            <section class="section cv-document" id="curriculo">
+<header class="topo">
+  <a href="index.html" class="marca" aria-label="Vinícius Oliveira, início">
+    <span class="marca-texto">Vinícius Oliveira</span>
+  </a>
+  <nav class="menu" aria-label="Navegação">
+    <a href="index.html#tecnologia">Tecnologia</a>
+    <a href="index.html#judo">Judô</a>
+    <a href="index.html#projects">Projetos</a>
+    <a href="curriculo.html" aria-current="page">Currículo</a>
+    <a href="index.html#contact" class="menu-cta">Contato</a>
+  </nav>
+</header>
+
+<main id="conteudo" class="doc">
+  <article class="painel doc-folha" id="curriculo">
+
                 <div class="curriculo-header">
                     <div>
 
-                        <h1 class="section-title" style="margin-bottom: 0.3rem;">
+                        <h1 class="section-title">
                             Marcus Vinicius Marques Oliveira
                         </h1>
                         <p class="curriculo-role">
@@ -48,7 +55,7 @@
                         </ul>
                     </div>
                     <div class="no-print">
-                        <button type="button" class="btn btn--primary" onclick="window.print()">Salvar currículo em PDF</button>
+                        <button type="button" class="botao" onclick="window.print()">Salvar currículo em PDF</button>
                     </div>
                 </div>
 
@@ -372,10 +379,15 @@
                     <li><strong>Português:</strong> Nativo</li>
                     <li><strong>Inglês:</strong> Básico / em desenvolvimento</li>
                 </ul>
-            </section>
-        </main>
-    </div>
-    <footer class="cv-footer no-print"><a href="index.html#tecnologia">Voltar ao portfólio</a><span>Vinícius Oliveira · Tecnologia e judô</span></footer>
-</body>
+  </article>
+</main>
 
+<footer class="rodape">
+  <div class="painel rodape-painel">
+    <span class="marca-texto">Vinícius Oliveira</span>
+    <span><a href="curriculo.html">Currículo</a> · <a href="assets/curriculo-marcus-vinicius-oliveira.pdf">PDF</a></span>
+    <span>© 2026 Vinícius Oliveira</span>
+  </div>
+</footer>
+</body>
 </html>

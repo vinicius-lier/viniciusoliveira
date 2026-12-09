@@ -2,10 +2,6 @@
     "version": 2,
     "builds": [
         {
-            "src": "portfolio/**",
-            "use": "@vercel/static"
-        },
-        {
             "src": "portfolio-cinema/**",
             "use": "@vercel/static"
         }
@@ -15,31 +11,26 @@
             "handle": "filesystem"
         },
         {
-            "src": "/cinema",
+            "src": "/Marcus-Vinicius-Marques-Oliveira-FlowCV-Resume-20251005\\.pdf",
             "status": 308,
             "headers": {
-                "Location": "/cinema/"
+                "Location": "/assets/curriculo-marcus-vinicius-oliveira.pdf"
             }
         },
         {
-            "src": "/cinema/",
+            "src": "/cinema/?(.*)",
+            "status": 308,
+            "headers": {
+                "Location": "/$1"
+            }
+        },
+        {
+            "src": "/",
             "dest": "/portfolio-cinema/index.html"
         },
         {
-            "src": "/cinema/(.*)",
-            "dest": "/portfolio-cinema/$1"
-        },
-        {
-            "src": "/assets/(.*)",
-            "dest": "/portfolio/assets/$1"
-        },
-        {
-            "src": "/logo\\.svg",
-            "dest": "/portfolio/logo.svg"
-        },
-        {
             "src": "/(.*)",
-            "dest": "/portfolio/$1"
+            "dest": "/portfolio-cinema/$1"
         }
     ]
 }
