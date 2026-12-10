@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR" data-mundo="ti">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case: BackOffice — Vinícius Oliveira</title>
+  <link rel="canonical" href="https://viniciusoliveira-six.vercel.app/cases/backoffice.html">
+  <meta name="description" content="Case do BackOffice: automação de correção de cadastros que antes exigia requisições manuais via Postman.">
+  <meta name="theme-color" content="#070b16">
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../estilo.css">
+  <link rel="stylesheet" href="../documento.css">
+</head>
+<body class="doc-pagina">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <a href="../index.html" class="marca" aria-label="Vinícius Oliveira, início">
+    <span class="marca-texto">Vinícius Oliveira</span>
+  </a>
+  <nav class="menu" aria-label="Navegação">
+    <a href="../index.html#tecnologia">Tecnologia</a>
+    <a href="../index.html#judo">Judô</a>
+    <a href="../index.html#projects" aria-current="page">Projetos</a>
+    <a href="../curriculo.html">Currículo</a>
+    <a href="../index.html#contact" class="menu-cta">Contato</a>
+  </nav>
+</header>
+
+<main id="conteudo" class="doc">
+  <article class="painel doc-folha">
+
+                <a href="../index.html#projects" class="case-back">← Voltar para projetos</a>
+                <div class="case-header">
+                    <p class="section-label">Operação &amp; Automação</p>
+                    <h1 class="section-title">BackOffice — Correção automatizada</h1>
+                    <p class="curriculo-role">
+                        De requisições manuais no Postman para um botão dentro do próprio sistema
+                    </p>
+                    <ul class="case-tags">
+                        <li>API REST</li>
+                        <li>Backend</li>
+                        <li>CRUD</li>
+                        <li>Integração de sistemas</li>
+                    </ul>
+                </div>
+
+                <div class="case-section">
+                    <h2>Contexto</h2>
+                    <p>
+                        Parte da base de clientes tinha cadastros antigos no banco de dados de um sistema parceiro,
+                        anteriores a regras atualmente usadas pela operação.
+                    </p>
+                </div>
+
+                <div class="case-section">
+                    <h2>Problema</h2>
+                    <p>
+                        Esses cadastros antigos podiam impedir a criação correta de novos IDs pelo sistema,
+                        travando o atendimento até que a inconsistência fosse corrigida.
+                    </p>
+                </div>
+
+                <div class="case-section">
+                    <h2>Processo anterior</h2>
+                    <p>
+                        A correção era feita manualmente, com requisições diretas via Postman contra a API do
+                        parceiro — um processo que dependia de conhecimento técnico específico e não fazia parte da
+                        interface usada no dia a dia pela equipe.
+                    </p>
+                </div>
+
+                <div class="case-section">
+                    <h2>Solução</h2>
+                    <p>
+                        Foi criada uma funcionalidade no próprio BackOffice — o botão "Corrigir ID" — que executa a
+                        mesma correção via API, agora diretamente pela interface que a equipe já utiliza.
+                    </p>
+                </div>
+
+                <div class="case-section">
+                    <h2>Arquitetura</h2>
+                    <div class="case-flow">
+                        <span class="case-flow__step">BackOffice</span>
+                        <span class="case-flow__arrow" aria-hidden="true">→</span>
+                        <span class="case-flow__step">API REST</span>
+                        <span class="case-flow__arrow" aria-hidden="true">→</span>
+                        <span class="case-flow__step">Correção do cadastro</span>
+                    </div>
+                </div>
+
+                <div class="case-section">
+                    <h2>Tecnologias</h2>
+                    <ul class="case-tags">
+                        <li>API REST</li>
+                        <li>Backend</li>
+                        <li>CRUD</li>
+                        <li>Integração de sistemas</li>
+                    </ul>
+                </div>
+
+                <div class="case-section">
+                    <h2>Resultado</h2>
+                    <ul class="feature-list">
+                        <li>Elimina a dependência do Postman para essa correção.</li>
+                        <li>Centraliza o processo na própria ferramenta operacional da equipe.</li>
+                        <li>Simplifica uma tarefa que antes exigia conhecimento técnico específico da API.</li>
+                    </ul>
+                </div>
+  </article>
+</main>
+
+<footer class="rodape">
+  <div class="painel rodape-painel">
+    <span class="marca-texto">Vinícius Oliveira</span>
+    <span><a href="../curriculo.html">Currículo</a> · <a href="../assets/curriculo-marcus-vinicius-oliveira.pdf">PDF</a></span>
+    <span>© 2026 Vinícius Oliveira</span>
+  </div>
+</footer>
+</body>
+</html>

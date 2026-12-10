@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR" data-mundo="ti">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case: Monitoramento FTTH / ONU — Vinícius Oliveira</title>
+  <link rel="canonical" href="https://viniciusoliveira-six.vercel.app/cases/monitoramento-ftth.html">
+  <meta name="description" content="Case do sistema de monitoramento FTTH/ONU: correlação de eventos de OLT, RADIUS e sistemas de operação.">
+  <meta name="theme-color" content="#070b16">
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../estilo.css">
+  <link rel="stylesheet" href="../documento.css">
+</head>
+<body class="doc-pagina">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <a href="../index.html" class="marca" aria-label="Vinícius Oliveira, início">
+    <span class="marca-texto">Vinícius Oliveira</span>
+  </a>
+  <nav class="menu" aria-label="Navegação">
+    <a href="../index.html#tecnologia">Tecnologia</a>
+    <a href="../index.html#judo">Judô</a>
+    <a href="../index.html#projects" aria-current="page">Projetos</a>
+    <a href="../curriculo.html">Currículo</a>
+    <a href="../index.html#contact" class="menu-cta">Contato</a>
+  </nav>
+</header>
+
+<main id="conteudo" class="doc">
+  <article class="painel doc-folha">
+
+                <a href="../index.html#projects" class="case-back">← Voltar para projetos</a>
+                <div class="case-header">
+                    <p class="section-label">Operação &amp; Automação</p>
+                    <h1 class="section-title">Monitoramento FTTH / ONU</h1>
+                    <p class="curriculo-role">
+                        Correlação automática de eventos de rede para reduzir análise manual
+                    </p>
+                    <ul class="case-tags">
+                        <li>Python</li>
+                        <li>Huawei OLT</li>
+                        <li>RADIUS</li>
+                        <li>APIs</li>
+                        <li>Processamento de eventos</li>
+                    </ul>
+                </div>
+
+                <div class="case-section">
+                    <h2>Contexto</h2>
+                    <p>
+                        Redes FTTH/GPON operam com um grande número de ONUs distribuídas na base de clientes,
+                        sujeitas a desconexões que podem ter causas físicas ou de configuração.
+                    </p>
+                </div>
+
+                <div class="case-section">
+                    <h2>Problema</h2>
+                    <p>
+                        Identificar um evento de desconexão na OLT e descobrir a qual cliente e contrato ele
+                        corresponde exigia consultar separadamente a OLT, o RADIUS e os sistemas da operação,
+                        tornando a análise lenta quando havia múltiplas ocorrências.
+                    </p>
+                </div>
+
+                <div class="case-section">
+                    <h2>Processo anterior</h2>
+                    <p>
+                        A checagem era manual: consulta direta na OLT para identificar a ONU afetada e cruzamento
+                        manual com o RADIUS e com os sistemas de clientes para confirmar o impacto.
+                    </p>
+                </div>
+
+                <div class="case-section">
+                    <h2>Solução</h2>
+                    <p>
+                        Um sistema que identifica os eventos de desconexão diretamente na OLT e correlaciona essas
+                        informações com o RADIUS e com os sistemas da operação, reunindo o contexto necessário para
+                        a análise em um só lugar.
+                    </p>
+                </div>
+
+                <div class="case-section">
+                    <h2>Arquitetura</h2>
+                    <div class="case-flow">
+                        <span class="case-flow__step">OLT</span>
+                        <span class="case-flow__arrow" aria-hidden="true">→</span>
+                        <span class="case-flow__step">Evento ONU</span>
+                        <span class="case-flow__arrow" aria-hidden="true">→</span>
+                        <span class="case-flow__step">Correlação</span>
+                        <span class="case-flow__arrow" aria-hidden="true">→</span>
+                        <span class="case-flow__step">RADIUS</span>
+                        <span class="case-flow__arrow" aria-hidden="true">→</span>
+                        <span class="case-flow__step">Cliente</span>
+                        <span class="case-flow__arrow" aria-hidden="true">→</span>
+                        <span class="case-flow__step">OS</span>
+                    </div>
+                </div>
+
+                <div class="case-section">
+                    <h2>Tecnologias</h2>
+                    <ul class="case-tags">
+                        <li>Python</li>
+                        <li>Huawei OLT</li>
+                        <li>RADIUS</li>
+                        <li>APIs</li>
+                        <li>Processamento de eventos</li>
+                    </ul>
+                </div>
+
+                <div class="case-section">
+                    <h2>Resultado</h2>
+                    <ul class="feature-list">
+                        <li>Redução da análise manual para identificar o cliente afetado por uma queda de ONU.</li>
+                        <li>Correlação automática entre dados de rede (OLT), autenticação (RADIUS) e operação.</li>
+                        <li>Centralização da informação necessária para abrir e tratar a ocorrência.</li>
+                    </ul>
+                </div>
+  </article>
+</main>
+
+<footer class="rodape">
+  <div class="painel rodape-painel">
+    <span class="marca-texto">Vinícius Oliveira</span>
+    <span><a href="../curriculo.html">Currículo</a> · <a href="../assets/curriculo-marcus-vinicius-oliveira.pdf">PDF</a></span>
+    <span>© 2026 Vinícius Oliveira</span>
+  </div>
+</footer>
+</body>
+</html>

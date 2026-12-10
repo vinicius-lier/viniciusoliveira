@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR" data-mundo="ti">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case: Travapon — Vinícius Oliveira</title>
+  <link rel="canonical" href="https://viniciusoliveira-six.vercel.app/cases/travapon.html">
+  <meta name="description" content="Case do Travapon: automação operacional de NOC/CGR que integra dados de rede ao Hubsoft.">
+  <meta name="theme-color" content="#070b16">
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../estilo.css">
+  <link rel="stylesheet" href="../documento.css">
+</head>
+<body class="doc-pagina">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <a href="../index.html" class="marca" aria-label="Vinícius Oliveira, início">
+    <span class="marca-texto">Vinícius Oliveira</span>
+  </a>
+  <nav class="menu" aria-label="Navegação">
+    <a href="../index.html#tecnologia">Tecnologia</a>
+    <a href="../index.html#judo">Judô</a>
+    <a href="../index.html#projects" aria-current="page">Projetos</a>
+    <a href="../curriculo.html">Currículo</a>
+    <a href="../index.html#contact" class="menu-cta">Contato</a>
+  </nav>
+</header>
+
+<main id="conteudo" class="doc">
+  <article class="painel doc-folha">
+
+                <a href="../index.html#projects" class="case-back">← Voltar para projetos</a>
+                <div class="case-header">
+                    <p class="section-label">Operação &amp; Automação</p>
+                    <h1 class="section-title">Travapon</h1>
+                    <p class="curriculo-role">
+                        Automação operacional de NOC/CGR com integração ao Hubsoft
+                    </p>
+                    <ul class="case-tags">
+                        <li>Python</li>
+                        <li>APIs REST</li>
+                        <li>Hubsoft</li>
+                        <li>Discord / Webhooks</li>
+                    </ul>
+                </div>
+
+                <div class="case-section">
+                    <h2>Contexto</h2>
+                    <p>
+                        Em um provedor de internet, o NOC/CGR acompanha continuamente quedas de ONUs em redes
+                        FTTH/GPON e precisa transformar esses eventos em ações operacionais, como a abertura de
+                        ordens de serviço e o aviso das equipes responsáveis.
+                    </p>
+                </div>
+
+                <div class="case-section">
+                    <h2>Problema</h2>
+                    <p>
+                        Os dados de rede, os dados de clientes e o sistema de gestão (Hubsoft) ficavam em sistemas
+                        separados. Correlacionar essas informações e transformá-las em uma ordem de serviço dependia
+                        de verificação manual, o que consumia tempo da operação e atrasava a resposta a incidentes.
+                    </p>
+                </div>
+
+                <div class="case-section">
+                    <h2>Processo anterior</h2>
+                    <p>
+                        A checagem de quedas era feita manualmente na OLT, cruzada manualmente com o cadastro do
+                        cliente no Hubsoft e, quando confirmado o problema, a ordem de serviço e a comunicação para a
+                        equipe também eram criadas manualmente.
+                    </p>
+                </div>
+
+                <div class="case-section">
+                    <h2>Solução</h2>
+                    <p>
+                        O Travapon automatiza esse fluxo: coleta e correlaciona os eventos de rede, integra os dados
+                        ao Hubsoft para identificar o cliente afetado, gera a ordem de serviço automaticamente e
+                        notifica a operação via Discord/webhooks.
+                    </p>
+                </div>
+
+                <div class="case-section">
+                    <h2>Arquitetura</h2>
+                    <div class="case-flow">
+                        <span class="case-flow__step">Rede</span>
+                        <span class="case-flow__arrow" aria-hidden="true">→</span>
+                        <span class="case-flow__step">Travapon</span>
+                        <span class="case-flow__arrow" aria-hidden="true">→</span>
+                        <span class="case-flow__step">Correlação dos dados</span>
+                        <span class="case-flow__arrow" aria-hidden="true">→</span>
+                        <span class="case-flow__step">Hubsoft</span>
+                        <span class="case-flow__arrow" aria-hidden="true">→</span>
+                        <span class="case-flow__step">Ordem de Serviço</span>
+                        <span class="case-flow__arrow" aria-hidden="true">→</span>
+                        <span class="case-flow__step">Discord</span>
+                    </div>
+                </div>
+
+                <div class="case-section">
+                    <h2>Tecnologias</h2>
+                    <ul class="case-tags">
+                        <li>Python</li>
+                        <li>APIs REST</li>
+                        <li>Hubsoft</li>
+                        <li>Discord / Webhooks</li>
+                    </ul>
+                </div>
+
+                <div class="case-section">
+                    <h2>Resultado</h2>
+                    <ul class="feature-list">
+                        <li>Redução de etapas manuais na análise de eventos e abertura de ordens de serviço.</li>
+                        <li>Centralização do fluxo entre dados de rede e sistema de gestão.</li>
+                        <li>Menor dependência de verificação manual constante pela equipe do NOC/CGR.</li>
+                        <li>Notificação automática da operação em vez de comunicação manual.</li>
+                    </ul>
+                </div>
+  </article>
+</main>
+
+<footer class="rodape">
+  <div class="painel rodape-painel">
+    <span class="marca-texto">Vinícius Oliveira</span>
+    <span><a href="../curriculo.html">Currículo</a> · <a href="../assets/curriculo-marcus-vinicius-oliveira.pdf">PDF</a></span>
+    <span>© 2026 Vinícius Oliveira</span>
+  </div>
+</footer>
+</body>
+</html>
