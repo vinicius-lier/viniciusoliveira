@@ -21,7 +21,7 @@ window.SITE = {
   // Travessias internas: carregam só quando chegam perto da tela.
   filmes: {
     rack:    { focoInicio: 0.28, foco: 0.6, frames: { total: 150, desktop: "assets/frames/rack/desktop/f_{n}.webp",    mobile: "assets/frames/rack/mobile/f_{n}.webp" } },
-    arena:   { focoInicio: 0.6, foco: 0.5, frames: { total: 150, desktop: "assets/frames/arena/desktop/f_{n}.webp",   mobile: "assets/frames/arena/mobile/f_{n}.webp" } },
+    arena:   { focoInicio: 0.6, foco: 0.5, focoY: 0.1, frames: { total: 150, desktop: "assets/frames/arena/desktop/f_{n}.webp",   mobile: "assets/frames/arena/mobile/f_{n}.webp" } },
     retorno: { foco: 0.5, frames: { total: 150, desktop: "assets/frames/retorno/desktop/f_{n}.webp", mobile: "assets/frames/retorno/mobile/f_{n}.webp" } },
   },
 };
