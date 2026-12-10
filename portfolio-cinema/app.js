@@ -159,12 +159,12 @@
   const donoDoHash = () => {
     if (/^#(judo|tecnologia)$/.test(location.hash)) return location.hash === "#judo" ? "judo" : "ti";
     let alvo = null;
-    try { alvo = location.hash.length > 1 && document.querySelector(location.hash); } catch {}
+    try { if (location.hash.length > 1) alvo = document.querySelector(location.hash); } catch {}
     return alvo?.closest("[data-so]")?.dataset.so || null;
   };
   const inicial = donoDoHash();
   definirMundo(inicial || "ti", { historico: false });
-  if (inicial && !/^#(judo|tecnologia)$/.test(location.hash)) requestAnimationFrame(() => document.querySelector(location.hash).scrollIntoView());
+  if (inicial && !/^#(judo|tecnologia)$/.test(location.hash)) requestAnimationFrame(() => document.querySelector(location.hash).scrollIntoView({ behavior: "instant" }));
   // Âncoras de um mundo levam a ele (ex.: #historia abre o judô)
   addEventListener("hashchange", () => {
     if (/^#(judo|tecnologia)$/.test(location.hash)) return definirMundo(location.hash === "#judo" ? "judo" : "ti", { historico: false });
