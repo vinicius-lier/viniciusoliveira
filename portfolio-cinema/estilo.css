@@ -297,7 +297,7 @@ h3 { font-family: var(--fonte-texto); font-size: clamp(17px, 1.25vw, 20px); font
   background: linear-gradient(90deg, rgb(10 7 6 / .9) 0%, rgb(10 7 6 / .5) 38%, transparent 62%),
               linear-gradient(0deg, rgb(10 7 6 / .85), transparent 35%), linear-gradient(180deg, rgb(10 7 6 / .7), transparent 25%); }
 .petalas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
-/* Tai otoshi no tatame, ocupando todo o fundo; avança com a rolagem */
+/* Cumprimento (ritsurei) no tatame, ocupando todo o fundo; avança com a rolagem */
 .historia-video { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; filter: saturate(.92) brightness(.82); }
 .historia-logo { position: absolute; z-index: 1; right: var(--gutter); top: clamp(84px, 13vh, 130px);
   width: clamp(96px, 9vw, 140px); height: auto;

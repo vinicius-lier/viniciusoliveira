@@ -225,45 +225,45 @@
       palco.style.setProperty("--p", p.toFixed(4));
       marcar(Math.min(cenas.length - 1, Math.floor(p * cenas.length)));
     };
-    // Tai otoshi real: um quadro por posição de rolagem
+    // Cumprimento (ritsurei) no fundo: um quadro por posição de rolagem
     const tv = historia.querySelector(".historia-video");
-    let desenharTai = () => {};
+    let desenharFundo = () => {};
     if (tv) {
       const n = Number(tv.dataset.quadros), padrao = (celular && tv.dataset.srcMobile) || tv.dataset.src, foco = Number(tv.dataset.foco || 0.5);
       const imgs = [], tctx = tv.getContext("2d");
       let carregado = false, ultimo = -1;
       const pronto = (i) => imgs[i] && imgs[i].complete && imgs[i].naturalWidth;
-      const carregarTai = () => {
+      const carregarFundo = () => {
         if (carregado) return; carregado = true;
-        for (let i = 0; i < n; i++) { const im = new Image(); im.decoding = "async"; im.src = padrao.replace("{n}", String(i + 1).padStart(4, "0")); im.onload = () => { if (ultimo < 0 || i === ultimo) desenharTai(null, true); }; imgs[i] = im; }
+        for (let i = 0; i < n; i++) { const im = new Image(); im.decoding = "async"; im.src = padrao.replace("{n}", String(i + 1).padStart(4, "0")); im.onload = () => { if (ultimo < 0 || i === ultimo) desenharFundo(null, true); }; imgs[i] = im; }
       };
-      let alvoTai = 0;
-      desenharTai = (p, forcar) => {
-        if (p != null) alvoTai = Math.round(p * (n - 1));
-        let i = alvoTai;
-        for (let d = 0; d < n && !pronto(i); d++) i = pronto(alvoTai - d) ? alvoTai - d : alvoTai + d;
+      let alvoFundo = 0;
+      desenharFundo = (p, forcar) => {
+        if (p != null) alvoFundo = Math.round(p * (n - 1));
+        let i = alvoFundo;
+        for (let d = 0; d < n && !pronto(i); d++) i = pronto(alvoFundo - d) ? alvoFundo - d : alvoFundo + d;
         if (!pronto(i) || (i === ultimo && !forcar)) return;
         const dpr = Math.min(devicePixelRatio || 1, 2), cw = Math.round(tv.clientWidth * dpr), ch = Math.round(tv.clientHeight * dpr);
         if (!cw || !ch) return;
         if (tv.width !== cw || tv.height !== ch) { tv.width = cw; tv.height = ch; }
-        // desktop: aproxima um pouco e leva a luta (≈60% do quadro) para o terço direito, longe do texto
+        // desktop: aproxima um pouco e leva os atletas (≈60% do quadro) para o terço direito, longe do texto
         const zoom = celular ? 1 : 1.2;
         const im = imgs[i], e = Math.max(cw / im.naturalWidth, ch / im.naturalHeight) * zoom, w = im.naturalWidth * e, h = im.naturalHeight * e;
         const x = celular ? cw / 2 - w * foco : cw * 0.72 - w * 0.6;
         tctx.drawImage(im, Math.min(0, Math.max(cw - w, x)), (ch - h) * 0.4, w, h);
         ultimo = i;
       };
-      new IntersectionObserver(([e]) => { if (e.isIntersecting) { carregarTai(); desenharTai(null, true); } }, { rootMargin: "100% 0px" }).observe(historia);
-      addEventListener("resize", () => desenharTai(null, true));
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) { carregarFundo(); desenharFundo(null, true); } }, { rootMargin: "100% 0px" }).observe(historia);
+      addEventListener("resize", () => desenharFundo(null, true));
     }
     const rolarOriginal = rolar;
     rolar = () => {
       rolarOriginal();
       const v = parseFloat(palco.style.getPropertyValue("--p") || 0);
       // o golpe acontece entre 10% e 90% do capítulo; antes e depois fica parado no início/fim
-      desenharTai(Math.min(1, Math.max(0, (v - 0.08) / 0.84)));
+      desenharFundo(Math.min(1, Math.max(0, (v - 0.08) / 0.84)));
     };
-    if (reduzir) { cenas.forEach((c) => c.classList.add("ativa")); desenharTai(0.55); }
+    if (reduzir) { cenas.forEach((c) => c.classList.add("ativa")); desenharFundo(0.55); }
     else { addEventListener("scroll", () => requestAnimationFrame(rolar), { passive: true }); rolar(); }
     pontos.forEach((b) => b.addEventListener("click", () => {
       const n = Number(b.dataset.cenaIr);
