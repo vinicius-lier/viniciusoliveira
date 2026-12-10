@@ -37,6 +37,7 @@
     <a data-so="judo" href="#historia">História</a>
     <a data-so="judo" href="#senseis">Senseis</a>
     <a data-so="judo" href="#trajetoria">Trajetória</a>
+    <a data-so="judo" href="#galeria">Galeria</a>
     <a href="curriculo.html">Currículo</a>
     <a href="#contact" class="menu-cta">Contato</a>
   </nav>
@@ -380,6 +381,22 @@
       <li class="painel painel--agora"><span class="ano">Hoje</span><h3>Atleta e árbitro</h3><p>Hoje treino na Equipe de Judô da Prefeitura de Piraí e atuo como árbitro e atleta. No momento, não estou dando aulas.</p></li>
     </ol>
     <p class="nota revelar">Minha trajetória reúne o que vivi como professor e minha atuação atual como árbitro e atleta. O respeito que aprendi no judô segue presente no treino e na competição.</p>
+  </section>
+
+  <section id="galeria" class="secao secao--larga" data-so="judo">
+    <div class="painel painel--cabecalho revelar">
+      <span class="rotulo">Acervo</span>
+      <h2>Aulas, encontros e memórias.</h2>
+      <p>O acervo do meu tempo como sensei, reunido aqui. Toque numa foto para ver maior.</p>
+    </div>
+    <div class="galeria" data-galeria="assets/judo/galeria.json" aria-live="polite"></div>
+    <p class="galeria-rodape"><span class="galeria-conta"></span> <button type="button" class="botao botao--fantasma galeria-mais" hidden>Mostrar mais fotos</button></p>
+    <dialog class="galeria-luz" aria-label="Foto do acervo de judô">
+      <button type="button" class="luz-fechar" aria-label="Fechar foto"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      <button type="button" class="luz-ant" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <figure><img alt=""><figcaption></figcaption></figure>
+      <button type="button" class="luz-prox" aria-label="Próxima foto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </dialog>
   </section>
 
   <section id="judo-projetos" class="secao secao--larga" data-so="judo">

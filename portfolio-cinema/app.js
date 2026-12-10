@@ -156,13 +156,20 @@
     if (vindoDeOutro && !b.hasAttribute("data-rolar")) scrollTo({ top: 0 });
     definirMundo(m, { rolar: b.hasAttribute("data-rolar") });
   }));
-  definirMundo(/^#judo/.test(location.hash) ? "judo" : "ti", { historico: false });
+  const donoDoHash = () => {
+    if (/^#(judo|tecnologia)$/.test(location.hash)) return location.hash === "#judo" ? "judo" : "ti";
+    let alvo = null;
+    try { alvo = location.hash.length > 1 && document.querySelector(location.hash); } catch {}
+    return alvo?.closest("[data-so]")?.dataset.so || null;
+  };
+  const inicial = donoDoHash();
+  definirMundo(inicial || "ti", { historico: false });
+  if (inicial && !/^#(judo|tecnologia)$/.test(location.hash)) requestAnimationFrame(() => document.querySelector(location.hash).scrollIntoView());
   // Âncoras de um mundo levam a ele (ex.: #historia abre o judô)
   addEventListener("hashchange", () => {
     if (/^#(judo|tecnologia)$/.test(location.hash)) return definirMundo(location.hash === "#judo" ? "judo" : "ti", { historico: false });
-    const alvo = document.querySelector(location.hash);
-    const dono = alvo && alvo.closest("[data-so]");
-    if (dono && dono.dataset.so !== raiz.dataset.mundo) { definirMundo(dono.dataset.so, { historico: false }); alvo.scrollIntoView(); }
+    const m = donoDoHash();
+    if (m && m !== raiz.dataset.mundo) { definirMundo(m, { historico: false }); document.querySelector(location.hash).scrollIntoView(); }
   });
 
   /* ── Parallax leve nas artes ──────────────────────────────────────────── */
@@ -338,5 +345,79 @@
       const num = String(S.whatsapp.numero).replace(/\D/g, "");
       window.open(`https://wa.me/${num}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
     });
+  }
+  /* ── Galeria do acervo (carrega só perto da tela) ──────────────────────── */
+  const galeria = document.querySelector("[data-galeria]");
+  if (galeria) {
+    const secao = galeria.closest("section");
+    const mais = secao.querySelector(".galeria-mais");
+    const conta = secao.querySelector(".galeria-conta");
+    const luz = secao.querySelector(".galeria-luz");
+    const grande = luz.querySelector("img");
+    const legenda = luz.querySelector("figcaption");
+    const base = galeria.dataset.galeria.replace(/[^/]*$/, "galeria/");
+    const passo = matchMedia("(max-width: 640px)").matches ? 16 : 24;
+    let fotos = [], mostradas = 0, atual = 0, volta = null, pedindo = false;
+    const nome = (i) => `Registro ${i + 1} do acervo de judô de Vinícius`;
+    const mostrarMais = () => {
+      const frag = document.createDocumentFragment();
+      fotos.slice(mostradas, mostradas + passo).forEach(([n, w, h], k) => {
+        const i = mostradas + k;
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "nova"; b.dataset.foto = i;
+        b.setAttribute("aria-label", `Abrir foto ${i + 1} de ${fotos.length}`);
+        const img = new Image(w, h);
+        img.src = `${base}thumb/${n}.webp`; img.alt = nome(i); img.loading = "lazy"; img.decoding = "async";
+        b.append(img); frag.append(b);
+      });
+      galeria.append(frag);
+      mostradas = Math.min(mostradas + passo, fotos.length);
+      conta.textContent = `${mostradas} de ${fotos.length} fotos`;
+      mais.hidden = mostradas >= fotos.length;
+    };
+    const carregar = async () => {
+      if (fotos.length || pedindo) return;
+      pedindo = true;
+      try {
+        const r = await fetch(galeria.dataset.galeria);
+        if (!r.ok) throw new Error(r.status);
+        fotos = await r.json();
+        mostrarMais();
+      } catch { conta.textContent = "Não foi possível carregar o acervo agora."; }
+      pedindo = false;
+    };
+    const abrir = (i) => {
+      atual = (i + fotos.length) % fotos.length;
+      grande.src = `${base}full/${fotos[atual][0]}.webp`;
+      grande.alt = nome(atual);
+      legenda.textContent = `${atual + 1} / ${fotos.length}`;
+      const vizinha = new Image(); vizinha.src = `${base}full/${fotos[(atual + 1) % fotos.length][0]}.webp`;
+    };
+    mais.addEventListener("click", mostrarMais);
+    galeria.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-foto]");
+      if (!b) return;
+      volta = b; abrir(+b.dataset.foto); luz.showModal();
+    });
+    luz.querySelector(".luz-fechar").addEventListener("click", () => luz.close());
+    luz.querySelector(".luz-ant").addEventListener("click", () => abrir(atual - 1));
+    luz.querySelector(".luz-prox").addEventListener("click", () => abrir(atual + 1));
+    luz.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); abrir(atual - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); abrir(atual + 1); }
+    });
+    luz.addEventListener("click", (e) => { if (e.target === luz || e.target.tagName === "FIGURE") luz.close(); });
+    let x0 = null;
+    luz.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    luz.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) abrir(atual + (dx < 0 ? 1 : -1));
+    });
+    luz.addEventListener("close", () => { if (volta?.isConnected) volta.focus({ preventScroll: true }); });
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); carregar(); } }, { rootMargin: "120% 0px" });
+      io.observe(secao);
+    } else carregar();
   }
 })();
