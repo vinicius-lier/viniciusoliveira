@@ -229,7 +229,7 @@
     const tv = historia.querySelector(".historia-video");
     let desenharTai = () => {};
     if (tv) {
-      const n = Number(tv.dataset.quadros), padrao = tv.dataset.src;
+      const n = Number(tv.dataset.quadros), padrao = (celular && tv.dataset.srcMobile) || tv.dataset.src, foco = Number(tv.dataset.foco || 0.5);
       const imgs = [], tctx = tv.getContext("2d");
       let carregado = false, ultimo = -1;
       const pronto = (i) => imgs[i] && imgs[i].complete && imgs[i].naturalWidth;
@@ -246,8 +246,11 @@
         const dpr = Math.min(devicePixelRatio || 1, 2), cw = Math.round(tv.clientWidth * dpr), ch = Math.round(tv.clientHeight * dpr);
         if (!cw || !ch) return;
         if (tv.width !== cw || tv.height !== ch) { tv.width = cw; tv.height = ch; }
-        const im = imgs[i], e = Math.max(cw / im.naturalWidth, ch / im.naturalHeight), w = im.naturalWidth * e, h = im.naturalHeight * e;
-        tctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
+        // desktop: aproxima um pouco e leva a luta (≈60% do quadro) para o terço direito, longe do texto
+        const zoom = celular ? 1 : 1.2;
+        const im = imgs[i], e = Math.max(cw / im.naturalWidth, ch / im.naturalHeight) * zoom, w = im.naturalWidth * e, h = im.naturalHeight * e;
+        const x = celular ? cw / 2 - w * foco : cw * 0.72 - w * 0.6;
+        tctx.drawImage(im, Math.min(0, Math.max(cw - w, x)), (ch - h) * 0.4, w, h);
         ultimo = i;
       };
       new IntersectionObserver(([e]) => { if (e.isIntersecting) { carregarTai(); desenharTai(null, true); } }, { rootMargin: "100% 0px" }).observe(historia);
@@ -258,7 +261,7 @@
       rolarOriginal();
       const v = parseFloat(palco.style.getPropertyValue("--p") || 0);
       // o golpe acontece entre 10% e 90% do capítulo; antes e depois fica parado no início/fim
-      desenharTai(Math.min(1, Math.max(0, (v - 0.1) / 0.8)));
+      desenharTai(Math.min(1, Math.max(0, (v - 0.08) / 0.84)));
     };
     if (reduzir) { cenas.forEach((c) => c.classList.add("ativa")); desenharTai(0.55); }
     else { addEventListener("scroll", () => requestAnimationFrame(rolar), { passive: true }); rolar(); }
