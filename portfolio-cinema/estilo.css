@@ -21,7 +21,8 @@
 [data-mundo="judo"] {
   --fundo: #0e0b0a; --fundo-2: #17120f;
   --texto: #f3ede4; --texto-suave: #c4b8a8;
-  --acento: #d9a25f; --acento-texto: #160d05;
+  --acento: #cf5a4e; --acento-texto: #1a0705;
+  --kin: #d9a25f; /* âmbar secundário: anos, números e marcadores */
   --linha: rgb(243 237 228 / .13);
   --painel: rgb(22 16 12 / .64);
   --vidro: rgb(14 11 10 / .4);
@@ -308,7 +309,7 @@ h3 { font-family: var(--fonte-texto); font-size: clamp(17px, 1.25vw, 20px); font
 .cena { position: absolute; left: 0; bottom: 0; width: 100%; pointer-events: none; }
 .cena.ativa { pointer-events: auto; }
 .cena-num { display: block; font-family: var(--fonte-titulo); font-size: clamp(90px, 14vw, 220px); line-height: .8;
-  color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, #e0303c 70%, transparent); opacity: 0;
+  color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--acento) 70%, transparent); opacity: 0;
   transform: translateY(30px); transition: opacity .9s var(--ease), transform 1.2s var(--ease); margin-bottom: -.12em; }
 .cena h3 { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(38px, 5.4vw, 84px); line-height: 1.02; margin: 0 0 .35em; color: var(--texto); }
 .cena p { margin: 0; font-size: clamp(19px, 1.7vw, 26px); line-height: 1.6; color: var(--texto); text-shadow: 0 2px 18px rgb(0 0 0 / .6); }
@@ -320,7 +321,7 @@ h3 { font-family: var(--fonte-texto); font-size: clamp(17px, 1.25vw, 20px); font
 .historia-pontos { position: absolute; z-index: 3; left: var(--gutter); bottom: clamp(24px, 6vh, 56px); display: flex; gap: 10px; list-style: none; margin: 0; padding: 0; }
 .historia-pontos button { width: 28px; height: 3px; padding: 10px 0; box-sizing: content-box; border: 0; cursor: pointer;
   background: var(--linha) content-box; transition: width .4s var(--ease), background-color .4s; }
-.historia-pontos button[aria-current="true"] { width: 56px; background-color: #e0303c; }
+.historia-pontos button[aria-current="true"] { width: 56px; background-color: var(--acento); }
 @media (max-width: 760px) {
   .historia-rolo { height: calc(var(--cenas) * 75svh + 100svh); }
   .historia-palco::before { background: linear-gradient(0deg, rgb(10 7 6 / .95) 10%, rgb(10 7 6 / .55) 60%, rgb(10 7 6 / .35)); }
@@ -405,3 +406,7 @@ h3 { font-family: var(--fonte-texto); font-size: clamp(17px, 1.25vw, 20px); font
   .luz-ant { left: calc(50% - 60px); } .luz-prox { right: calc(50% - 60px); }
 }
 @media (prefers-reduced-motion: reduce) { .galeria .nova { animation: none; } .galeria img { transition: none; } }
+
+/* Judô: vermelho como acento principal, âmbar nos detalhes grandes */
+[data-mundo="judo"] .filme .ano, [data-mundo="judo"] .passos li::before { color: var(--kin); }
+[data-mundo="judo"] .pilares li::before { background: var(--kin); }
