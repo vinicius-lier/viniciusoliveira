@@ -19,12 +19,14 @@
   --vidro: rgb(7 11 22 / .42);
 }
 [data-mundo="judo"] {
-  --fundo: #0e0b0a; --fundo-2: #17120f;
-  --texto: #f3ede4; --texto-suave: #c4b8a8;
-  --acento: #d9a25f; --acento-texto: #160d05;
-  --linha: rgb(243 237 228 / .13);
-  --painel: rgb(22 16 12 / .64);
-  --vidro: rgb(14 11 10 / .4);
+  --fundo: #1a0806; --fundo-2: #280d0a;
+  --texto: #f5ebe6; --texto-suave: #cdb3aa;
+  --acento: #cf5a4e; --acento-texto: #1a0705;
+  --kin: #d9a25f; /* âmbar secundário: anos, números e marcadores */
+  --linha: rgb(250 222 214 / .14);
+  --painel: rgb(36 11 9 / .66);
+  --vidro: rgb(26 8 7 / .42);
+  --brasa: rgb(150 28 18);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -294,8 +296,8 @@ h3 { font-family: var(--fonte-texto); font-size: clamp(17px, 1.25vw, 20px); font
 .historia-palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; isolation: isolate; }
 .historia-fundo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -3; filter: brightness(.7); }
 .historia-palco::before { content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg, rgb(10 7 6 / .9) 0%, rgb(10 7 6 / .5) 38%, transparent 62%),
-              linear-gradient(0deg, rgb(10 7 6 / .85), transparent 35%), linear-gradient(180deg, rgb(10 7 6 / .7), transparent 25%); }
+  background: linear-gradient(90deg, rgb(22 7 6 / .9) 0%, rgb(22 7 6 / .5) 38%, transparent 62%),
+              linear-gradient(0deg, rgb(22 7 6 / .85), transparent 35%), linear-gradient(180deg, rgb(22 7 6 / .7), transparent 25%); }
 .petalas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
 /* Cumprimento (ritsurei) no tatame, ocupando todo o fundo; avança com a rolagem */
 .historia-video { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; filter: saturate(.92) brightness(.82); }
@@ -308,7 +310,7 @@ h3 { font-family: var(--fonte-texto); font-size: clamp(17px, 1.25vw, 20px); font
 .cena { position: absolute; left: 0; bottom: 0; width: 100%; pointer-events: none; }
 .cena.ativa { pointer-events: auto; }
 .cena-num { display: block; font-family: var(--fonte-titulo); font-size: clamp(90px, 14vw, 220px); line-height: .8;
-  color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, #e0303c 70%, transparent); opacity: 0;
+  color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--acento) 70%, transparent); opacity: 0;
   transform: translateY(30px); transition: opacity .9s var(--ease), transform 1.2s var(--ease); margin-bottom: -.12em; }
 .cena h3 { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(38px, 5.4vw, 84px); line-height: 1.02; margin: 0 0 .35em; color: var(--texto); }
 .cena p { margin: 0; font-size: clamp(19px, 1.7vw, 26px); line-height: 1.6; color: var(--texto); text-shadow: 0 2px 18px rgb(0 0 0 / .6); }
@@ -320,10 +322,10 @@ h3 { font-family: var(--fonte-texto); font-size: clamp(17px, 1.25vw, 20px); font
 .historia-pontos { position: absolute; z-index: 3; left: var(--gutter); bottom: clamp(24px, 6vh, 56px); display: flex; gap: 10px; list-style: none; margin: 0; padding: 0; }
 .historia-pontos button { width: 28px; height: 3px; padding: 10px 0; box-sizing: content-box; border: 0; cursor: pointer;
   background: var(--linha) content-box; transition: width .4s var(--ease), background-color .4s; }
-.historia-pontos button[aria-current="true"] { width: 56px; background-color: #e0303c; }
+.historia-pontos button[aria-current="true"] { width: 56px; background-color: var(--acento); }
 @media (max-width: 760px) {
   .historia-rolo { height: calc(var(--cenas) * 75svh + 100svh); }
-  .historia-palco::before { background: linear-gradient(0deg, rgb(10 7 6 / .95) 10%, rgb(10 7 6 / .55) 60%, rgb(10 7 6 / .35)); }
+  .historia-palco::before { background: linear-gradient(0deg, rgb(22 7 6 / .95) 10%, rgb(22 7 6 / .55) 60%, rgb(22 7 6 / .35)); }
   .historia-logo { top: 72px; width: 76px; }
   .historia-cab { top: 76px; }
   .historia-cenas { bottom: 90px; }
@@ -388,7 +390,7 @@ h3 { font-family: var(--fonte-texto); font-size: clamp(17px, 1.25vw, 20px); font
 @keyframes galeria-entra { from { opacity: 0; transform: translateY(14px); } }
 .galeria-rodape { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; justify-content: center; margin: 4px 0 0; color: var(--texto-suave); font-size: 14px; }
 .galeria-luz { width: min(1200px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: auto; padding: 0; border: 0; background: transparent; color: var(--texto); overflow: hidden; }
-.galeria-luz::backdrop { background: rgb(6 5 4 / .92); backdrop-filter: blur(6px); }
+.galeria-luz::backdrop { background: rgb(14 4 3 / .92); backdrop-filter: blur(6px); }
 .galeria-luz figure { margin: 0; height: 100%; display: grid; grid-template-rows: 1fr auto; place-items: center; padding: 56px 64px 18px; gap: 10px; }
 .galeria-luz img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; border-radius: 10px; }
 .galeria-luz figcaption { font-size: 13px; letter-spacing: .12em; color: var(--texto-suave); }
@@ -405,3 +407,21 @@ h3 { font-family: var(--fonte-texto); font-size: clamp(17px, 1.25vw, 20px); font
   .luz-ant { left: calc(50% - 60px); } .luz-prox { right: calc(50% - 60px); }
 }
 @media (prefers-reduced-motion: reduce) { .galeria .nova { animation: none; } .galeria img { transition: none; } }
+
+/* Judô: vermelho como acento principal, âmbar nos detalhes grandes */
+[data-mundo="judo"] .filme .ano, [data-mundo="judo"] .passos li::before { color: var(--kin); }
+[data-mundo="judo"] .pilares li::before { background: var(--kin); }
+
+/* Judô: atmosfera quente, oposta ao azul frio da Tecnologia */
+[data-mundo="judo"] body {
+  background:
+    radial-gradient(90% 60% at 85% 0%, color-mix(in srgb, var(--brasa) 40%, transparent), transparent 70%),
+    radial-gradient(80% 50% at 0% 100%, color-mix(in srgb, var(--brasa) 28%, transparent), transparent 70%),
+    var(--fundo);
+  background-attachment: fixed;
+}
+[data-mundo="judo"] .cine-vinheta {
+  background:
+    radial-gradient(120% 90% at 50% 45%, transparent 50%, rgb(60 8 5 / .55) 100%),
+    linear-gradient(to bottom, transparent 70%, var(--fundo) 100%);
+}

@@ -60,7 +60,8 @@
       const f0 = cfg.focoInicio ?? 0.5;
       const foco = f0 + ((cfg.foco ?? 0.5) - f0) * Math.min(1, Math.max(0, (p - 0.45) / 0.45));
       const x = Math.min(0, Math.max(cw - w, cw / 2 - w * foco));
-      ctx.drawImage(img, x, (ch - h) / 2, w, h);
+      // focoY: 0 = topo do quadro, 0.5 = centro. Em telas largas evita cortar o rosto.
+      ctx.drawImage(img, x, (ch - h) * (cfg.focoY ?? 0.5), w, h);
       desenhado = j;
     }
 
@@ -257,7 +258,7 @@
         const zoom = celular ? 1 : 1.2;
         const im = imgs[i], e = Math.max(cw / im.naturalWidth, ch / im.naturalHeight) * zoom, w = im.naturalWidth * e, h = im.naturalHeight * e;
         const x = celular ? cw / 2 - w * foco : cw * 0.72 - w * 0.6;
-        tctx.drawImage(im, Math.min(0, Math.max(cw - w, x)), (ch - h) * 0.4, w, h);
+        tctx.drawImage(im, Math.min(0, Math.max(cw - w, x)), (ch - h) * 0.2, w, h);
         ultimo = i;
       };
       new IntersectionObserver(([e]) => { if (e.isIntersecting) { carregarFundo(); desenharFundo(null, true); } }, { rootMargin: "100% 0px" }).observe(historia);
